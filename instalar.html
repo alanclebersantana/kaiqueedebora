@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalar · Fruto do espírito - K. D.</title>
+<meta name="description" content="Como instalar o estudo Fruto do espírito no Android e no iPhone.">
+<meta name="theme-color" content="#2E5A45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fruto K&amp;D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#28261F;--soft:#6B665A;--leaf:#2E5A45;--leaf2:#4F7F63;--wood:#8A6B4A;--vidro:rgba(255,255,255,.62);--borda:rgba(255,255,255,.85)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;background:#F4EFDF}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:linear-gradient(180deg,#FBF4E6 0%,#F4EFDF 45%,#E6EFD9 100%) fixed}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.morros{position:fixed;left:0;right:0;bottom:0;height:14vh;z-index:-1;pointer-events:none}
+.wrap{max-width:640px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 18px 60px}
+
+/* topo */
+.topo{text-align:center}
+.app-ico{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 30px rgba(46,90,69,.25);display:block;margin:0 auto 14px}
+.kick{font:800 11px 'Nunito Sans';letter-spacing:.18em;text-transform:uppercase;color:var(--leaf2)}
+.topo h1{font-size:clamp(36px,10vw,52px);color:var(--leaf);margin-top:4px}
+.nomes{font-family:Fraunces,serif;font-size:21px;color:var(--wood);margin-top:2px}
+.nomes span{color:#C9A27A;margin:0 6px}
+.lead{max-width:440px;margin:14px auto 0;color:var(--soft);font-size:16px}
+
+/* vidro */
+.card{background:var(--vidro);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--borda);border-radius:22px;padding:20px;box-shadow:0 8px 28px rgba(40,30,10,.07);margin-top:18px}
+
+/* vantagens */
+.vant{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.vant div{background:var(--vidro);border:1px solid var(--borda);border-radius:18px;padding:12px 8px;text-align:center;font:700 12.5px 'Nunito Sans';color:var(--soft)}
+.vant b{display:block;font-size:24px;margin-bottom:2px}
+
+/* já instalado / botão instalar */
+.ok{background:rgba(46,90,69,.94);color:#fff;text-align:center}
+.ok h3{font-size:21px;color:#fff}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:16px;padding:16px;font:800 17px 'Nunito Sans';text-decoration:none;color:#fff;background:var(--leaf);box-shadow:0 8px 20px rgba(46,90,69,.3)}
+.bt.claro{background:#fff;color:var(--leaf);box-shadow:none;margin-top:12px}
+.bt.contorno{background:transparent;color:var(--leaf);border:2px solid var(--leaf);box-shadow:none}
+.bt.grande{max-width:360px;margin:20px auto 0;padding:18px;font-size:19px;border-radius:18px;animation:chama 2.6s ease-in-out infinite}
+@keyframes chama{0%,100%{box-shadow:0 8px 20px rgba(46,90,69,.3)}50%{box-shadow:0 8px 32px rgba(46,90,69,.55)}}
+.sob{font-size:13px;color:var(--soft);margin-top:8px}
+.tit-guia{font-size:22px;text-align:center;margin-top:30px;color:var(--leaf)}
+.dica-fundo{position:fixed;inset:0;z-index:50;background:rgba(30,28,22,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(90px + env(safe-area-inset-bottom))}
+.dica-fundo.topo-dir{align-items:flex-start;padding-top:calc(70px + env(safe-area-inset-top))}
+.dica-box{background:#fff;border-radius:22px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.dica-box h3{font-size:20px;margin-bottom:8px;color:var(--leaf)}
+.dica-box ol{margin:0 0 16px 20px;color:var(--soft);font-size:15.5px}
+.dica-box li{margin:6px 0}
+.dica-box li b{color:var(--ink)}
+.seta-dica{position:fixed;font-size:42px;line-height:1;color:#fff;animation:pula 1s ease-in-out infinite;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.seta-dica.baixo{bottom:calc(18px + env(safe-area-inset-bottom));left:50%;margin-left:-16px}
+.seta-dica.cima{top:calc(8px + env(safe-area-inset-top));right:14px}
+@keyframes pula{50%{transform:translateY(8px)}}
+.seta-dica.cima{animation-name:pulac}
+@keyframes pulac{50%{transform:translateY(-8px)}}
+
+/* abas */
+.abas{display:flex;background:rgba(255,255,255,.55);border:1px solid var(--borda);border-radius:16px;padding:5px;margin-top:26px}
+.abas button{flex:1;border:none;background:transparent;border-radius:12px;padding:11px;font:800 15px 'Nunito Sans';color:var(--soft);display:flex;align-items:center;justify-content:center;gap:6px}
+.abas button.on{background:#fff;color:var(--leaf);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.voce{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+
+/* passos */
+.passos{list-style:none;margin-top:6px}
+.passo{display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed rgba(107,102,90,.25)}
+.passo:last-child{border-bottom:none}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font:800 15px 'Nunito Sans'}
+.passo h3{font-size:18px;margin-bottom:3px}
+.passo p{font-size:15px;color:var(--soft)}
+.tecla{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #E3DCCD;border-radius:9px;padding:2px 9px;font:800 13.5px 'Nunito Sans';color:var(--ink);white-space:nowrap;vertical-align:1px}
+.tecla svg{width:15px;height:15px}
+.mock{margin-top:10px;background:#fff;border:1px solid #E3DCCD;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;font:700 14px 'Nunito Sans';box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.mock .ic{width:30px;height:30px;border-radius:8px;flex:none}
+.mock .seta{margin-left:auto;color:var(--leaf);font-size:18px}
+.aviso{background:#FFF6DC;border:1px solid #EED9A0;color:#6B5310;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}
+
+/* depois */
+.depois h2{font-size:22px;margin-bottom:8px}
+.depois li{margin:6px 0 6px 20px;color:var(--soft);font-size:15px}
+.depois li b{color:var(--ink)}
+.rodape{text-align:center;margin-top:26px}
+.rodape a{color:var(--leaf);font-weight:800}
+</style>
+</head>
+<body>
+<svg class="morros" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 70 C80 45 150 65 210 58 C280 50 330 38 400 52 L400 120 L0 120Z" fill="#CFE0BE"/>
+  <path d="M0 95 C90 80 180 98 260 88 C320 80 360 92 400 86 L400 120 L0 120Z" fill="#B7D3A0"/>
+</svg>
+
+<div class="wrap">
+  <header class="topo">
+    <img class="app-ico" src="icons/icon-192.png" alt="Ícone do app: árvore com nove frutos">
+    <div class="kick">Estudo do casal</div>
+    <h1>Fruto do espírito</h1>
+    <div class="nomes">Kaique<span>&amp;</span>Débora</div>
+    <p class="lead">Instale o estudo no celular para abrir com um toque, em tela cheia, como um aplicativo.</p>
+    <button class="bt grande" id="bt-instalar">📲 Instalar o app</button>
+    <a class="bt grande" id="bt-abrir" href="index.html" hidden>Abrir o app</a>
+    <p class="sob" id="sob">Grátis · leva poucos segundos</p>
+  </header>
+
+  <div class="vant">
+    <div><b>📲</b>Ícone na tela inicial</div>
+    <div><b>⛶</b>Abre em tela cheia</div>
+    <div><b>⚡</b>Carrega rápido</div>
+  </div>
+
+  <!-- já instalado -->
+  <div class="card ok" id="ja" hidden>
+    <h3>✓ O app já está instalado</h3>
+    <p>Você está usando o estudo como aplicativo.</p>
+    <a class="bt claro" href="index.html">Abrir o estudo</a>
+  </div>
+
+
+  <div id="guia">
+    <h2 class="tit-guia">Passo a passo</h2>
+    <div class="abas" role="tablist">
+      <button data-aba="android" role="tab">🤖 Android</button>
+      <button data-aba="iphone" role="tab">📱 iPhone</button>
+    </div>
+    <p class="voce" id="voce"></p>
+
+    <!-- ANDROID -->
+    <section class="card" id="aba-android">
+      <ol class="passos">
+        <li class="passo"><span class="n">1</span><div>
+          <h3>Abra no Google Chrome</h3>
+          <p>Abra o link do estudo no <b>Chrome</b>. Se ele abriu dentro do WhatsApp, toque em <span class="tecla">⋮</span> e escolha <b>Abrir no Chrome</b>.</p></div></li>
+        <li class="passo"><span class="n">2</span><div>
+          <h3>Toque no menu</h3>
+          <p>No canto de cima, à direita, toque nos três pontinhos <span class="tecla">⋮</span>.</p></div></li>
+        <li class="passo"><span class="n">3</span><div>
+          <h3>Escolha “Instalar app”</h3>
+          <p>Toque em <b>Instalar app</b>. Em alguns celulares aparece <b>Adicionar à tela inicial</b>.</p>
+          <div class="mock"><img class="ic" src="icons/icon-192.png" alt=""><span>Instalar app</span><span class="seta">›</span></div></div></li>
+        <li class="passo"><span class="n">4</span><div>
+          <h3>Confirme</h3>
+          <p>Toque em <b>Instalar</b>. O ícone da árvore aparece na tela inicial com o nome <b>Fruto K&amp;D</b>.</p></div></li>
+      </ol>
+      <div class="aviso">Usa Samsung Internet? Toque em <span class="tecla">☰</span> e depois em <b>Adicionar página a → Tela inicial</b>.</div>
+    </section>
+
+    <!-- IPHONE -->
+    <section class="card" id="aba-iphone" hidden>
+      <ol class="passos">
+        <li class="passo"><span class="n">1</span><div>
+          <h3>Abra no Safari</h3>
+          <p>Abra o link do estudo no <b>Safari</b>. Se ele abriu dentro do WhatsApp ou do Instagram, toque no ícone da bússola ou em <b>Abrir no Safari</b>.</p></div></li>
+        <li class="passo"><span class="n">2</span><div>
+          <h3>Toque em Compartilhar</h3>
+          <p>Na barra do Safari, toque no botão <span class="tecla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> Compartilhar</span> (o quadrado com a seta para cima).</p></div></li>
+        <li class="passo"><span class="n">3</span><div>
+          <h3>“Adicionar à Tela de Início”</h3>
+          <p>Role a lista para baixo e toque em <b>Adicionar à Tela de Início</b>.</p>
+          <div class="mock"><span class="ic" style="display:grid;place-items:center;background:#F1F1F3;font-size:18px">＋</span><span>Adicionar à Tela de Início</span><span class="seta">›</span></div></div></li>
+        <li class="passo"><span class="n">4</span><div>
+          <h3>Toque em Adicionar</h3>
+          <p>No canto de cima, à direita, toque em <b>Adicionar</b>. O ícone da árvore aparece na tela de início.</p></div></li>
+      </ol>
+      <div class="aviso">No iPhone, a opção “Adicionar à Tela de Início” só aparece pelo <b>Safari</b> (ou, nos iPhones mais novos, pelo botão Compartilhar de outros navegadores).</div>
+    </section>
+  </div>
+
+  <section class="card depois">
+    <h2>Depois de instalar</h2>
+    <ul>
+      <li><b>Cada um instala no próprio celular:</b> Kaique no dele e Débora no dela.</li>
+      <li>Abra pelo <b>ícone da árvore</b> e escolha quem está naquele celular.</li>
+      <li>As respostas aparecem para o outro em tempo real, então os dois precisam estar com internet durante o estudo.</li>
+    </ul>
+  </section>
+
+  <div class="rodape">
+    <a class="bt contorno" href="index.html">Abrir o estudo no navegador</a>
+  </div>
+</div>
+
+<div class="dica-fundo" id="dica" hidden>
+  <div class="seta-dica" id="seta-dica"></div>
+  <div class="dica-box">
+    <h3 id="dica-tit"></h3>
+    <ol id="dica-passos"></ol>
+    <button class="bt" id="dica-ok">Entendi</button>
+  </div>
+</div>
+
+<script>
+const ua=navigator.userAgent;
+const ehIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ehAndroid=/Android/i.test(ua);
+const instalado=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+
+function aba(qual){
+  document.querySelectorAll('[data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===qual));
+  document.getElementById('aba-android').hidden=qual!=='android';
+  document.getElementById('aba-iphone').hidden=qual!=='iphone';
+}
+document.querySelectorAll('[data-aba]').forEach(b=>b.addEventListener('click',()=>aba(b.dataset.aba)));
+aba(ehIOS?'iphone':'android');
+document.getElementById('voce').textContent=ehIOS?'Você está num iPhone: siga os passos do iPhone.':ehAndroid?'Você está num Android: siga os passos do Android.':'Abra esta página no celular para instalar.';
+
+if(instalado){document.getElementById('ja').hidden=false;document.getElementById('guia').hidden=true;}
+
+/* Botão "Instalar o app" */
+let pedido=null;
+const btI=document.getElementById('bt-instalar'), btA=document.getElementById('bt-abrir');
+function marcarInstalado(){btI.hidden=true;btA.hidden=false;document.getElementById('sob').textContent='O app já está no seu celular.';
+  document.getElementById('ja').hidden=false;document.getElementById('guia').hidden=true;}
+if(instalado) marcarInstalado();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;});
+addEventListener('appinstalled',()=>{pedido=null;marcarInstalado();});
+
+function dica(tipo){
+  const d=document.getElementById('dica'), seta=document.getElementById('seta-dica');
+  if(tipo==='iphone'){
+    d.classList.remove('topo-dir'); seta.className='seta-dica baixo'; seta.textContent='⬇';
+    document.getElementById('dica-tit').textContent='No iPhone, falta só isto:';
+    document.getElementById('dica-passos').innerHTML='<li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima), na barra do Safari.</li><li>Toque em <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li>';
+  }else{
+    d.classList.add('topo-dir'); seta.className='seta-dica cima'; seta.textContent='⬆';
+    document.getElementById('dica-tit').textContent='Quase lá:';
+    document.getElementById('dica-passos').innerHTML='<li>Toque nos três pontinhos <b>⋮</b>, no canto de cima.</li><li>Toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).</li><li>Confirme em <b>Instalar</b>.</li>';
+  }
+  d.hidden=false;
+}
+document.getElementById('dica-ok').addEventListener('click',()=>document.getElementById('dica').hidden=true);
+document.getElementById('dica').addEventListener('click',e=>{if(e.target.id==='dica')e.currentTarget.hidden=true;});
+
+btI.addEventListener('click',async()=>{
+  /* Android/Chrome: o celular às vezes leva um instante para liberar a instalação */
+  if(!pedido && !ehIOS){btI.textContent='Preparando…'; for(let i=0;i<15&&!pedido;i++) await new Promise(r=>setTimeout(r,100)); btI.textContent='📲 Instalar o app';}
+  if(pedido){
+    pedido.prompt(); const r=await pedido.userChoice; pedido=null;
+    if(r.outcome==='accepted') marcarInstalado();
+    return;
+  }
+  dica(ehIOS?'iphone':'android');   /* o iPhone não permite instalar por botão: mostramos onde tocar */
+});
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fruto do espírito - K. D.</title>
+<meta name="description" content="Estudo do casal Kaique e Débora sobre o fruto do espírito.">
+<meta name="theme-color" content="#2E5A45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fruto K&amp;D">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--respiro:26vh;--vidro:rgba(255,255,255,.55);--vidro-borda:rgba(255,255,255,.75);--bg:#FAF6EF;--ink:#28261F;--soft:#6B665A;--line:#E9E1D3;--leaf:#2E5A45;--leaf2:#4F7F63;--c:#C2413B;--ct:#C2413B1C;--ele:#2F6690;--ela:#B04A6F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px;background:var(--bg);overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{overscroll-behavior-x:none;max-width:100vw}
+body{font-family:'Nunito Sans',system-ui,sans-serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:700;line-height:1.15}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--c)}
+[hidden]{display:none!important}
+
+/* camadas do fundo animado */
+#fundo,#camada{position:fixed;inset:0;pointer-events:none}
+#fundo{z-index:-2}
+#camada{z-index:-1;overflow:hidden}
+
+/* ---------- topo ---------- */
+.topo{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:20;background:rgba(250,246,239,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+.topo-in{max-width:820px;margin:auto;padding:10px 16px 0}
+.marca{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:8px}
+.marca-e{display:flex;align-items:center;gap:8px;min-width:0}
+.voltar{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font:800 12px 'Nunito Sans';color:var(--soft);flex:none}
+.marca b{font-family:Fraunces,serif;font-size:16px;color:var(--leaf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir{display:flex;align-items:center;gap:8px;flex:none}
+.eu-chip{border:none;border-radius:99px;padding:4px 10px 4px 8px;font:800 12px 'Nunito Sans';color:#fff;background:var(--soft);display:flex;align-items:center;gap:5px}
+.eu-chip .con{width:8px;height:8px;border-radius:50%;background:#bbb}
+.eu-chip .con.on{background:#7CE0A0}
+.progw{display:flex;align-items:center;gap:6px;font:700 12px 'Nunito Sans';color:var(--soft)}
+.prog{width:60px;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--c);width:0;transition:width .4s}
+.frutos{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.frutos::-webkit-scrollbar,.secs::-webkit-scrollbar{display:none}
+.fr{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px 5px 8px;font:700 13px 'Nunito Sans';color:var(--soft);display:flex;align-items:center;gap:6px}
+.fr .dot{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.fr.on{background:var(--k);color:#fff;border-color:var(--k)}
+.fr.on .dot{background:#fff}
+.fr.ok::after{content:'✓';font-weight:800;color:var(--leaf2)}
+.fr.on.ok::after{color:#fff}
+.secs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.secs a{flex:none;font:800 11px 'Nunito Sans';text-decoration:none;color:var(--soft);padding:6px 10px;border-radius:8px;text-transform:uppercase;letter-spacing:.06em}
+.secs a.on{background:var(--ct);color:var(--c)}
+
+main{max-width:820px;margin:auto;padding:0 16px 30vh}
+.aviso-modo{margin-top:14px;background:#FFF6DC;border:1px solid #EED9A0;color:#6B5310;border-radius:14px;padding:10px 14px;font-size:13.5px}
+
+/* ---------- tela inicial ---------- */
+.home{text-align:center;padding:26px 0 10px}
+.home .kick{color:var(--leaf2)}
+.home h1{font-size:clamp(42px,12vw,66px);color:var(--leaf);margin-top:4px}
+.home .kd{font-family:Fraunces,serif;font-size:24px;color:#8A6B4A;margin-top:4px}
+.home .kd span{color:#C9A27A;font-size:20px;margin:0 6px}
+.arv-home{width:min(84vw,340px);height:auto;margin:16px auto 4px;display:block}
+.arv-home .fh{cursor:pointer}
+.arv-home .fh.pend circle.fruta{animation:respira 3s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes respira{50%{transform:scale(1.08)}}
+.home .vers{font-size:14px;color:var(--soft);max-width:360px;margin:6px auto 0}
+.resumo-home{display:flex;align-items:center;gap:12px;background:var(--vidro);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--vidro-borda);border-radius:18px;padding:14px 16px;margin:20px 0 14px;text-align:left;box-shadow:0 6px 24px rgba(40,30,10,.06)}
+.resumo-home b{font-family:Fraunces,serif;font-size:28px;color:var(--leaf);line-height:1}
+.resumo-home .barra{flex:1;height:8px;background:#E7E0D1;border-radius:9px;overflow:hidden}
+.resumo-home .barra i{display:block;height:100%;background:linear-gradient(90deg,#7FA66A,var(--leaf));border-radius:9px}
+.grupo{text-align:left;font:800 11px 'Nunito Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:18px 4px 8px}
+.lista{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--vidro-borda);background:rgba(255,255,255,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:18px;padding:12px 14px;box-shadow:0 4px 16px rgba(40,30,10,.05)}
+.item .bola{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 15px 'Nunito Sans';color:var(--k);border:2px dashed var(--k);background:#fff}
+.item.ok .bola{background:var(--k);color:#fff;border:2px solid var(--k)}
+.item{min-width:0}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-family:Fraunces,serif;font-size:18px;color:var(--ink)}
+.item .tx small{display:block;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .tag{flex:none;font:800 11px 'Nunito Sans';border-radius:99px;padding:4px 9px;background:#F1ECE1;color:var(--soft)}
+.item.ok .tag{background:#E3F1E7;color:#1F4A33}
+.instalar-link{display:inline-flex;align-items:center;gap:6px;margin:26px auto 0;padding:11px 18px;border-radius:99px;background:var(--leaf);color:#fff;text-decoration:none;font:800 14px 'Nunito Sans'}
+.item .and{font-size:11px;color:var(--k);font-weight:800}
+
+/* ---------- capa da lição ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;padding:26px 0 8px}
+.kick{font:800 11px 'Nunito Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.hero h1{overflow-wrap:anywhere;font-size:clamp(48px,12vw,76px);color:var(--c);margin:2px 0 4px;letter-spacing:-.02em}
+.hero .sub{font-family:Fraunces,serif;font-size:20px}
+.hero .fonte{font-size:13px;color:var(--soft);margin-top:10px}
+.btn-orig{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font:700 13px 'Nunito Sans'}
+.arvore{width:120px;height:120px}
+.hero h1.longo{font-size:clamp(34px,9.5vw,64px)}
+.arvore .ativo{animation:pulso 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulso{50%{transform:scale(1.18)}}
+.materia{margin-top:18px;background:var(--vidro);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--vidro-borda);border-left:6px solid var(--c);border-radius:22px;padding:20px;box-shadow:0 8px 28px rgba(40,30,10,.08)}
+.mat-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mat-ico{width:40px;height:40px;border-radius:12px;background:var(--c);display:grid;place-items:center;font-size:20px;flex:none}
+.mat-fonte{font-size:13px;color:var(--soft);line-height:1.3}
+.mat-tit{font-size:22px;margin-bottom:8px}
+.mat-intro{font-size:16.5px;line-height:1.6;margin-bottom:14px}
+.mat-perg{display:flex;gap:10px;align-items:flex-start;background:var(--ct);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.mat-perg span{font-size:20px;line-height:1.3}
+.mat-perg p{font-family:Fraunces,serif;font-size:19px;line-height:1.35;color:var(--ink)}
+.mat-bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:16px;background:var(--c);color:#fff;text-decoration:none;font:800 16px 'Nunito Sans';box-shadow:0 6px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.mat-bt b{font-size:14px;opacity:.85}
+.nove{background:var(--vidro);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--vidro-borda);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:14px;color:var(--soft)}
+.nove .ws{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-family:Fraunces,serif;font-size:16px;color:#B5AD9C}
+.nove .ws b{color:var(--c)}
+
+/* ---------- seções ---------- */
+.sec{padding:0}
+#inicio{padding-bottom:var(--respiro)}
+.sec>.kick{display:block;padding-top:6px}
+.sec h2{font-size:30px;margin-top:2px}
+.sec .intro{color:var(--soft);font-size:15px;margin:4px 0 16px}
+.ref{text-decoration:none;display:inline-flex;align-items:center;gap:3px;border:none;background:var(--ct);color:var(--c);font:800 13px 'Nunito Sans';padding:2px 9px;border-radius:7px;margin:2px 2px;white-space:nowrap}
+.ref::before{content:'📖';font-size:11px}
+.ref::after{content:'↗';font-size:10px;opacity:.7}
+.card{background:var(--vidro);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--vidro-borda);border-radius:22px;padding:20px;margin-bottom:var(--respiro);box-shadow:0 6px 24px rgba(40,30,10,.06);color:var(--ink)}
+.perg-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 14px 'Nunito Sans';margin-top:2px}
+.perg-top h3{font-size:21px}
+.perg-q{font-size:17px;margin-top:6px;font-weight:600}
+.refs{margin-top:6px}
+.duo{display:grid;gap:12px}
+.resp{border-radius:16px;padding:12px;border:2px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45)}
+.resp[data-quem=ele]{--q:var(--ele)}
+.resp[data-quem=ela]{--q:var(--ela)}
+.resp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tag-quem{font:800 12px 'Nunito Sans';letter-spacing:.04em;color:#fff;background:var(--q);border-radius:99px;padding:3px 10px}
+.st{font-size:12.5px;color:var(--soft);font-weight:700;text-align:right}
+.resp.minha{border-color:color-mix(in srgb,var(--q) 35%,#fff)}
+textarea,input[type=text]{width:100%;border:1px solid rgba(255,255,255,.8);border-radius:12px;padding:10px 12px;font:16px 'Nunito Sans';background:rgba(255,255,255,.82);color:var(--ink)}
+textarea{resize:vertical;min-height:96px}
+textarea:focus,input[type=text]:focus{outline:2px solid var(--ct);border-color:var(--c)}
+textarea[readonly],input[readonly]{background:rgba(246,242,234,.75);color:#4a463d}
+.resp-a{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.bt{border:none;border-radius:12px;padding:10px 16px;font:800 14px 'Nunito Sans';background:var(--c);color:#fff}
+.bt:disabled{opacity:.4;cursor:default}
+.lnk{border:none;background:none;color:var(--soft);font:700 13px 'Nunito Sans';text-decoration:underline}
+.outra-c{min-height:96px;display:flex;flex-direction:column;justify-content:center}
+.st-o{font-size:15px;color:var(--soft);text-align:center;padding:14px 6px}
+.st-o.dig{color:var(--q);font-weight:700}
+.st-o.ok{color:var(--leaf);font-weight:700}
+.dots{display:inline-block;animation:pisca 1.2s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.25}}
+.outra-txt{font-family:Fraunces,serif;font-size:18px;line-height:1.45;white-space:pre-wrap;padding:4px 2px}
+.voz{margin-top:8px;font:800 12px 'Nunito Sans';color:var(--q)}
+.ler{margin-top:12px;background:var(--leaf);color:#fff;border-radius:14px;padding:12px 14px;font-size:15px}
+.resumo{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.resumo-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.resumo-h b{font-family:Fraunces,serif;font-size:18px}
+.ind{font-size:12.5px;font-weight:700;color:var(--c)}
+.resumo .trava-msg{font-size:13px;color:var(--soft);margin-top:6px}
+.resumo.travado textarea{opacity:.55}
+.campo{margin-bottom:14px}
+.campo label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 12px 'Nunito Sans';letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.campo label .ind{text-transform:none;letter-spacing:0}
+.prev-ref{margin-top:6px;min-height:4px}
+.dica{font-size:12.5px;color:var(--soft);margin-top:4px}
+.conv{display:grid;gap:var(--respiro)}
+.conv{margin-bottom:var(--respiro)}
+.conv .card{margin:0}
+.conv h3{font-size:19px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.conv h3 .ind{font-family:'Nunito Sans'}
+.term{text-align:center;padding:24px 20px}
+.term h3{font-size:22px;margin-bottom:6px}
+.falta{list-style:none;text-align:left;margin:12px auto 16px;max-width:420px;font-size:14.5px;color:var(--soft)}
+.falta li{padding:5px 0;border-bottom:1px dashed var(--line)}
+.falta li::before{content:'○ ';color:var(--c);font-weight:800}
+.bt-term{width:100%;max-width:420px;padding:15px;font-size:16px;border-radius:14px}
+.term.feito-ok{background:rgba(46,90,69,.94);color:#fff}
+.feito-ok h3{color:#fff}
+.feito-ok .bts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.feito-ok .bt{background:#fff;color:var(--leaf)}
+.feito-ok .bt.sec2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+
+/* texto claro quando o fundo escurece (noite, céu estrelado) */
+body.escuro{--vidro:rgba(255,255,255,.72)}
+body.escuro .sec>.kick,body.escuro .sec>h2,body.escuro .sec>.intro,body.escuro .hero .sub,body.escuro .hero .fonte{color:#F1EEE6}
+
+/* ---------- quem é você ---------- */
+.quem{position:fixed;inset:0;z-index:60;background:rgba(30,28,22,.55);display:grid;place-items:center;padding:20px}
+.quem-box{background:#fff;border-radius:24px;padding:26px 22px;max-width:380px;width:100%;text-align:center}
+.quem-box h2{font-size:24px;margin-bottom:4px}
+.quem-box p{color:var(--soft);font-size:14.5px;margin-bottom:18px}
+.quem-bs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quem-bs button{border:none;border-radius:18px;padding:22px 10px;color:#fff;font:800 19px 'Nunito Sans'}
+
+@media(min-width:640px){
+  .hero{grid-template-columns:minmax(0,1fr) 200px}
+  .arvore{width:200px;height:200px}
+  .duo{grid-template-columns:1fr 1fr}
+  .conv{grid-template-columns:1fr 1fr 1fr}
+  .lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<div id="fundo"></div>
+<div id="camada"></div>
+
+<header class="topo">
+  <div class="topo-in">
+    <div class="marca">
+      <div class="marca-e"><button class="voltar" data-home id="voltar" hidden>← Início</button><b id="marca">Fruto do espírito - K. D.</b></div>
+      <div class="dir">
+        <button class="eu-chip" id="eu-chip" data-trocar-eu title="Trocar quem está neste celular"><span class="con" id="con"></span><span id="eu-nome">—</span></button>
+        <div class="progw" id="progw"><div class="prog"><i id="prog"></i></div><span id="progt"></span></div>
+      </div>
+    </div>
+    <div id="nav-licao">
+      <nav class="frutos" id="frutos"></nav>
+      <nav class="secs" id="secs">
+        <a href="#inicio" data-s="inicio">Início</a>
+        <a href="#perguntas" data-s="perguntas">Perguntas</a>
+        <a href="#exemplo" data-s="exemplo">Exemplo bíblico</a>
+        <a href="#conversem" data-s="conversem">Conversem</a>
+        <a href="#terminar" data-s="terminar">Terminar</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="quem" id="quem" hidden>
+  <div class="quem-box">
+    <h2>Quem está neste celular?</h2>
+    <p>Cada um usa o próprio celular. Escolha uma vez; dá pra trocar tocando no seu nome lá em cima.</p>
+    <div class="quem-bs">
+      <button data-eu="ele" style="background:var(--ele)" id="bt-ele">—</button>
+      <button data-eu="ela" style="background:var(--ela)" id="bt-ela">—</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   FIREBASE — cole aqui as chaves do projeto novo (Configurações do projeto
+   → Seus apps → Web). Ative o Realtime Database.
+   Enquanto estiver vazio, o app roda em MODO TESTE (tudo neste aparelho).
+
+   Regras sugeridas para o Realtime Database:
+   { "rules": { "casal": { ".read": true, ".write": true } } }
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+const SALA = 'casal';                       // pasta no banco onde ficam as respostas
+const TITULO = 'Fruto do espírito - K. D.';
+const NOMES = {ele:'Kaique', ela:'Débora'};
+const ART   = {ele:'do', ela:'da'};         // "resposta do Kaique" / "da Débora"
+
+/* =====================================================================
+   CONTEÚDO
+   ===================================================================== */
+const FRUTOS = [
+  {id:'amor',        nome:'Amor',        cor:'#C2413B', fundo:'cresce'},
+  {id:'alegria',     nome:'Alegria',     cor:'#D98A1E', fundo:'girassois'},
+  {id:'paz',         nome:'Paz',         cor:'#3F86B0', fundo:'dia'},
+  {id:'paciencia',   nome:'Paciência',   cor:'#6F8530', fundo:'estacoes'},
+  {id:'bondade',     nome:'Bondade',     cor:'#C9603A', fundo:'amadurece'},
+  {id:'benignidade', nome:'Benignidade', cor:'#8A55A6', fundo:'pinceladas'},
+  {id:'fe',          nome:'Fé',          cor:'#2C6E8E', fundo:'estrelas'},
+  {id:'brandura',    nome:'Brandura',    cor:'#4E957A', fundo:'dente'},
+  {id:'autodominio', nome:'Autodomínio', cor:'#585D96', fundo:'montanha'}
+];
+
+const LICOES = {
+  amor: {
+    titulo:'Amor', subtitulo:'Uma qualidade que vem de Jeová',
+    fonte:'A Sentinela (Edição de Estudo), agosto de 2017, pp. 27-29',
+    link:'https://www.jw.org/pt/biblioteca/revistas/a-sentinela-estudo-agosto-2017/fruto-do-espirito-amor/',
+    intro:'Paulo disse que, sem amor, não somos nada. Jeová e Jesus deram o maior exemplo dessa qualidade, e nós podemos imitá-los no dia a dia, com ações e não só com palavras.',
+    reflexao:'Como você explicaria o que é amor sem usar a palavra “amor”?',
+    perguntas:[
+      {titulo:'O que é amor?', pergunta:'Segundo a Bíblia, como age uma pessoa que tem amor?', refs:['1 Cor. 13:4-8']},
+      {titulo:'Jeová e Jesus são os maiores exemplos de amor', pergunta:'Como Jeová e Jesus mostraram amor por nós?', refs:['1 João 4:9, 10','João 15:13']},
+      {titulo:'Como ser mais amoroso', pergunta:'Que coisas podem nos ajudar a ser mais amorosos?', refs:['Luc. 11:13','1 Ped. 2:21, 23','Fil. 2:5-8']}
+    ]
+  },
+  alegria: {
+    titulo:'Alegria', subtitulo:'Uma qualidade que faz a diferença',
+    fonte:'A Sentinela (Edição de Estudo), fevereiro de 2018',
+    link:'https://www.jw.org/pt/biblioteca/revistas/sentinela-estudo-fevereiro-2018/fruto-do-espirito-alegria/',
+    intro:'Até servos de Jeová às vezes perdem a alegria. Mas a alegria verdadeira vem do coração, continua mesmo nos problemas e pode crescer cada vez mais.',
+    reflexao:'O que mais tira a sua alegria, e o que ajuda você a recuperá-la?',
+    perguntas:[
+      {titulo:'O que é alegria?', pergunta:'Qual é a diferença entre diversão e alegria verdadeira?', refs:['Pro. 14:13','Gál. 5:22']},
+      {titulo:'Nossos motivos de alegria', pergunta:'Que motivos temos para ter alegria?', refs:['1 Tes. 5:16-18','Sal. 64:10']},
+      {titulo:'Como ter mais alegria', pergunta:'Que coisas podem nos ajudar a ter mais alegria?', refs:['Luc. 11:13','Sal. 1:1, 2']}
+    ]
+  },
+  paz: {
+    titulo:'Paz', subtitulo:'Como você pode ter?',
+    fonte:'A Sentinela (Edição de Estudo), maio de 2018',
+    link:'https://www.jw.org/pt/biblioteca/revistas/sentinela-estudo-maio-2018/fruto-do-espirito-paz/',
+    intro:'Muita gente vive ansiosa e sem paz. A verdadeira paz vem da amizade com Jeová e da ajuda do espírito santo, e cresce quando buscamos ficar bem com as pessoas.',
+    reflexao:'Em que momento você se sente mais em paz?',
+    perguntas:[
+      {titulo:'Como ter a verdadeira paz?', pergunta:'Do que precisamos para ter paz interior?', refs:['Jer. 17:7, 8','Isa. 32:17']},
+      {titulo:'O espírito de Deus nos ajuda', pergunta:'Como o espírito de Deus nos ajuda a ter paz?', refs:['Sal. 1:2, 3','Luc. 11:13','Fil. 4:6, 7']},
+      {titulo:'Esteja em paz com outros', pergunta:'Como podemos estar em paz com outras pessoas?', refs:['Rom. 12:18','Sal. 34:14','Mat. 10:11-13']}
+    ]
+  },
+  paciencia: {
+    titulo:'Paciência', subtitulo:'A esperança de que as coisas vão melhorar',
+    fonte:'A Sentinela (Edição de Estudo), agosto de 2018',
+    link:'https://www.jw.org/pt/biblioteca/revistas/sentinela-estudo-agosto-2018/fruto-do-espirito-paciencia/',
+    intro:'Vivemos num mundo cada vez mais impaciente. Ser paciente é mais do que aguentar algo ruim: é suportar com a esperança de que as coisas vão melhorar.',
+    reflexao:'Em que situação do dia a dia é mais difícil ter paciência?',
+    perguntas:[
+      {titulo:'O que é paciência?', pergunta:'O que significa ser paciente de verdade?', refs:['1 Cor. 13:4','Gál. 5:22, 23']},
+      {titulo:'Como aprender a ser paciente', pergunta:'Que coisas podem nos ajudar a ser pacientes?', refs:['Luc. 11:13','Col. 3:12','2 Ped. 3:9']},
+      {titulo:'Situações que exigem paciência', pergunta:'Em que situações precisamos ter paciência?', refs:['Tia. 1:19','Ecl. 7:8, 9']}
+    ]
+  },
+  bondade: {
+    titulo:'Bondade', subtitulo:'Uma qualidade que mostramos em palavras e ações',
+    fonte:'A Sentinela (Edição de Estudo), novembro de 2018',
+    link:'https://www.jw.org/pt/biblioteca/revistas/sentinela-estudo-novembro-2018/fruto-do-espirito-bondade/',
+    intro:'Ser bondoso é se importar com o bem-estar dos outros e mostrar isso em palavras e ações. Jeová e Jesus são bondosos até com quem não merece.',
+    reflexao:'Qual foi a última vez que alguém foi bondoso com você sem precisar?',
+    perguntas:[
+      {titulo:'Jeová é bondoso com todos', pergunta:'Como Jeová mostra bondade a todos?', refs:['Luc. 6:35','Mat. 5:45']},
+      {titulo:'A grande bondade de Jesus', pergunta:'Como Jesus mostrou bondade às pessoas?', refs:['Mat. 11:28-30','Mar. 6:34']},
+      {titulo:'Como se tornar uma pessoa bondosa', pergunta:'Que coisas podem nos ajudar a ser mais bondosos?', refs:['Col. 3:12','Mat. 7:12','Luc. 11:13']}
+    ]
+  },
+  benignidade: {
+    titulo:'Benignidade', subtitulo:'Como desenvolver essa qualidade?',
+    fonte:'A Sentinela (Edição de Estudo), março de 2019, pp. 26-28',
+    link:'https://www.jw.org/pt/biblioteca/revistas/sentinela-estudo-marco-2019/fruto-do-espirito-benignidade/',
+    intro:'Ser benigno é ser bom de verdade: seguir um alto padrão moral e procurar fazer o bem. Como somos imperfeitos, precisamos da ajuda de Jeová, e essa qualidade se forma aos poucos, com muitos pequenos atos.',
+    reflexao:'Que pequeno gesto de alguém já fez diferença no seu dia?',
+    perguntas:[
+      {titulo:'O que é benignidade?', pergunta:'O que é benignidade, segundo a Bíblia?', refs:['Gál. 5:22, 23','Rom. 7:18']},
+      {titulo:'“Jeová é bom”', pergunta:'Como Jeová mostra que é bom?', refs:['Êxo. 34:6, 7','Sal. 86:5','Atos 14:17']},
+      {titulo:'“Aprendam a fazer o bem”', pergunta:'Que coisas podem nos ajudar a fazer o bem?', refs:['Isa. 1:17','Luc. 6:45','3 João 11']}
+    ]
+  },
+  fe: {
+    titulo:'Fé', subtitulo:'Uma qualidade que nos dá força',
+    fonte:'A Sentinela (Edição de Estudo), agosto de 2019, pp. 26-28',
+    link:'https://www.jw.org/pt/biblioteca/revistas/sentinela-estudo-agosto-2019/fruto-do-espirito-fe/',
+    intro:'Ninguém herda fé dos pais: ela precisa ser cultivada. A fé envolve o coração, e o exemplo de Davi mostra o que ajuda a deixá-la forte.',
+    reflexao:'O que faz você ter certeza de que Jeová é real?',
+    perguntas:[
+      {titulo:'O que é fé?', pergunta:'O que é fé, segundo a Bíblia?', refs:['Heb. 11:1','Tia. 2:19']},
+      {titulo:'A fé também envolve o coração', pergunta:'Por que a fé envolve o coração?', refs:['Rom. 10:10','2 Tes. 2:10, 11']},
+      {titulo:'Como ter uma fé mais forte', pergunta:'Que coisas podem fortalecer a nossa fé?', refs:['Sal. 1:2, 3','Luc. 18:1-8','Tia. 2:22']}
+    ]
+  },
+  brandura: {
+    titulo:'Brandura', subtitulo:'Por que é bom mostrarmos essa qualidade?',
+    fonte:'A Sentinela (Edição de Estudo), maio de 2020, pp. 17-19',
+    link:'https://www.jw.org/finder?srcid=jwlshare&wtlocale=T&prefer=lang&docid=2020402',
+    intro:'Ser brando não é ser fraco: é ter força sob controle. Jesus era assim, e é por isso que as pessoas se sentiam à vontade perto dele.',
+    reflexao:'Você se lembra de alguém cuja calma deixou você à vontade?',
+    perguntas:[
+      {titulo:'O que é brandura?', pergunta:'Por que brandura não é fraqueza?', refs:['Col. 3:12','Gál. 5:22, 23']},
+      {titulo:'O exemplo perfeito de brandura', pergunta:'O que ajudou Jesus a ser brando?', refs:['Mat. 11:29','1 Ped. 2:23']},
+      {titulo:'“Felizes os de temperamento brando”', pergunta:'Como a brandura nos deixa mais felizes?', refs:['Mat. 5:5','Efé. 4:2, 3','Pro. 14:30']}
+    ]
+  },
+  autodominio: {
+    titulo:'Autodomínio', subtitulo:'Essencial para agradarmos a Jeová',
+    fonte:'A Sentinela (Edição de Estudo), junho de 2020, pp. 14-16',
+    link:'https://www.jw.org/finder?srcid=jwlshare&wtlocale=T&prefer=lang&docid=2020445',
+    intro:'Ter autodomínio é não agir por impulso. Até Moisés, o homem mais manso, perdeu o controle uma vez. Com a ajuda de Jeová, podemos desenvolver essa qualidade.',
+    reflexao:'Em que situação você mais precisa se controlar?',
+    perguntas:[
+      {titulo:'O que é autodomínio?', pergunta:'O que significa ter autodomínio?', refs:['1 Ped. 2:23','Gál. 5:22, 23']},
+      {titulo:'Por que o autodomínio é importante?', pergunta:'O que podemos aprender com o erro de Moisés?', refs:['Núm. 20:10-12','Sal. 106:32, 33']},
+      {titulo:'Como desenvolver autodomínio?', pergunta:'Que coisas podem nos ajudar a ter autodomínio?', refs:['Luc. 11:13','Pro. 22:3']}
+    ]
+  }
+};
+
+const CONVERSEM = [
+  {id:'familia',     icone:'🏠', titulo:'Na família'},
+  {id:'congregacao', icone:'🏛️', titulo:'Na congregação'},
+  {id:'namoro',      icone:'💑', titulo:'No namoro'}
+];
+
+/* =====================================================================
+   BANCO (Firebase ou modo teste local)
+   ===================================================================== */
+const LKEY='fruto-casal-local';
+const Store={dados:{}, modo:'local', online:false, ref:null, prontoEm:0};
+const getP=p=>p.split('/').reduce((o,k)=>(o&&typeof o==='object')?o[k]:undefined, Store.dados);
+function setLocalP(p,v){const ks=p.split('/');let o=Store.dados;
+  ks.slice(0,-1).forEach(k=>{if(!o[k]||typeof o[k]!=='object')o[k]={};o=o[k];});o[ks[ks.length-1]]=v;}
+function gravar(p,v){
+  setLocalP(p,v);
+  if(Store.modo==='firebase') Store.ref.child(p).set(v);
+  else{try{localStorage.setItem(LKEY,JSON.stringify(Store.dados))}catch(e){}}
+  aplicar();
+}
+const timers={};
+function gravarDepois(p,v){setLocalP(p,v);clearTimeout(timers[p]);timers[p]=setTimeout(()=>gravar(p,v),350);}
+function carregarScript(src){return new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=erro;document.head.appendChild(s);});}
+async function iniciarBanco(){
+  if(firebaseConfig.apiKey && firebaseConfig.databaseURL){
+    try{
+      await carregarScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+      await carregarScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+      firebase.initializeApp(firebaseConfig);
+      const db=firebase.database();
+      Store.modo='firebase'; Store.ref=db.ref(SALA);
+      Store.ref.on('value',snap=>{Store.dados=snap.val()||{}; if(!Store.prontoEm) Store.prontoEm=Date.now(); aplicar();});
+      db.ref('.info/connected').on('value',s=>{Store.online=!!s.val(); $('#con').classList.toggle('on',Store.online);});
+      render(); return;
+    }catch(e){console.warn('Firebase não carregou, usando modo teste',e);}
+  }
+  Store.modo='local';
+  try{Store.dados=JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){Store.dados={}}
+  Store.prontoEm=Date.now();
+  addEventListener('storage',e=>{if(e.key===LKEY){try{Store.dados=JSON.parse(e.newValue)||{}}catch(x){} aplicar();}});
+  render();
+}
+
+/* =====================================================================
+   QUEM ESTÁ NESTE CELULAR + "está escrevendo…"
+   ===================================================================== */
+let EU=null; try{EU=localStorage.getItem('fruto-eu')}catch(e){}
+const OUTRO=()=>EU==='ele'?'ela':'ele';
+const N=q=>NOMES[q];
+const visto={};
+const chaveDig=c=>c.replace(/\//g,'_');
+function avisarDigitando(c){const k='d'+c;if(Date.now()-(visto[k]||0)<1200)return;visto[k]=Date.now();
+  gravar(`digitando/${atual}/${chaveDig(c)}/${EU}`,Date.now());}
+function outroDigitando(c){
+  const o=OUTRO(), v=getP(`digitando/${atual}/${chaveDig(c)}/${o}`), k=c+'|'+o;
+  if(v===undefined) return false;
+  if(!visto[k]){visto[k]={v,at:(Store.prontoEm&&Date.now()-Store.prontoEm>2500)?Date.now():0};}
+  if(visto[k].v!==v) visto[k]={v,at:Date.now()};
+  return Date.now()-visto[k].at<3000;
+}
+
+/* =====================================================================
+   BÍBLIA — cada texto abre direto no jw.org (Tradução do Novo Mundo)
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const semAcento=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const NUM_LIVRO={};
+'Gên Êxo Lev Núm Deut Jos Juí Rute 1Sam 2Sam 1Reis 2Reis 1Crô 2Crô Esd Nee Est Jó Sal Pro Ecl Cân Isa Jer Lam Eze Dan Os Joel Amós Obd Jonas Miq Naum Hab Sof Ageu Zac Mal Mat Mar Luc João Atos Rom 1Cor 2Cor Gál Efé Fil Col 1Tes 2Tes 1Tim 2Tim Tito Filem Heb Tia 1Ped 2Ped 1João 2João 3João Judas Apo'
+  .split(' ').forEach((b,i)=>NUM_LIVRO[semAcento(b)]=i+1);
+Object.assign(NUM_LIVRO,{prov:20,cro:13,can:22,apoc:66,ap:66,tg:59,
+  genesis:1,exodo:2,levitico:3,numeros:4,deuteronomio:5,josue:6,juizes:7,samuel:9,'1samuel':9,'2samuel':10,'1reis':11,'2reis':12,'1cronicas':13,'2cronicas':14,esdras:15,neemias:16,ester:17,salmo:19,salmos:19,proverbios:20,eclesiastes:21,isaias:23,jeremias:24,ezequiel:26,daniel:27,oseias:28,jonas:32,mateus:40,marcos:41,lucas:42,romanos:45,'1corintios':46,'2corintios':47,galatas:48,efesios:49,filipenses:50,colossenses:51,'1tessalonicenses':52,'2tessalonicenses':53,'1timoteo':54,'2timoteo':55,hebreus:58,tiago:59,'1pedro':60,'2pedro':61,apocalipse:66,revelacao:66});
+function partesRef(ref){
+  const m=String(ref).trim().match(/^([1-3])?\s?([A-Za-zÀ-ú]+)\.?\s+(\d{1,3}):(\d{1,3}(?:\s?[-–,]\s?\d{1,3})*)$/);
+  if(!m){ /* livros de um capítulo só: "3 João 11", "Judas 21" */
+    const u=String(ref).trim().match(/^([1-3])?\s?([A-Za-zÀ-ú]+)\.?\s+(\d{1,3}(?:\s?[-–,]\s?\d{1,3})*)$/);
+    const n1=u&&NUM_LIVRO[semAcento((u[1]||'')+u[2])];
+    return n1&&[31,57,63,64,65].includes(n1)?{n:n1,cap:1,vs:u[3]}:null;
+  }
+  const n=NUM_LIVRO[semAcento((m[1]||'')+m[2])]; if(!n) return null;
+  return {n,cap:+m[3],vs:m[4]};
+}
+function urlBiblia(ref){
+  const p=partesRef(ref); if(!p) return null;
+  const nums=(p.vs.match(/\d+/g)||[]).map(Number);
+  const cod=v=>String(p.n).padStart(2,'0')+String(p.cap).padStart(3,'0')+String(v).padStart(3,'0');
+  const a=Math.min(...nums), b=Math.max(...nums);
+  return `https://www.jw.org/finder?srcid=jwlshare&wtlocale=T&prefer=lang&pub=nwt&bible=${cod(a)}${b>a?'-'+cod(b):''}`;
+}
+const chip=r=>urlBiblia(r)?`<a class="ref" href="${urlBiblia(r)}" target="_blank" rel="noopener">${esc(r)}</a>`:'';
+function refsDigitadas(txt){return String(txt||'').split(/;|\n/).map(s=>s.trim()).filter(Boolean).map(chip).join('');}
+
+/* =====================================================================
+   FUNDOS ANIMADOS — mudam com a rolagem (sensação de tempo passando)
+   ===================================================================== */
+const hex=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const rgb=a=>`rgb(${a.map(v=>Math.round(v)).join(',')})`;
+const mix=(a,b,t)=>{const A=Array.isArray(a)?a:hex(a),B=Array.isArray(b)?b:hex(b);return A.map((v,i)=>v+(B[i]-v)*t)};
+const tint=(c,t)=>mix('#FFFFFF',c,t);
+function rampa(stops,p){const n=stops.length-1,x=Math.min(n-1e-9,Math.max(0,p*n)),i=Math.floor(x);return mix(stops[i],stops[i+1],x-i);}
+const clamp=v=>Math.max(0,Math.min(1,v));
+const fundo=()=>$('#fundo'), camada=()=>$('#camada');
+let fundoAtual=null;
+
+function montarFundo(tipo,c){
+  fundoAtual=tipo; const C=camada(); C.dataset.fase=''; document.body.classList.remove('escuro');
+  if(tipo==='home'){
+    fundo().style.background='linear-gradient(180deg,#FBF4E6 0%,#F4EFDF 45%,#E6EFD9 100%)';
+    C.innerHTML=`<svg viewBox="0 0 400 120" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:14vh;opacity:.8">
+      <path d="M0 70 C80 45 150 65 210 58 C280 50 330 38 400 52 L400 120 L0 120Z" fill="#CFE0BE"/>
+      <path d="M0 95 C90 80 180 98 260 88 C320 80 360 92 400 86 L400 120 L0 120Z" fill="#B7D3A0"/></svg>`;
+    return;
+  }
+  if(tipo==='dia') C.innerHTML=`
+    <div id="astro" style="position:absolute;width:90px;height:90px;border-radius:50%;filter:blur(1px)"></div>
+    <div id="estrelas" style="position:absolute;inset:0;opacity:0">${Array.from({length:40},()=>`<i style="position:absolute;left:${Math.random()*100}%;top:${Math.random()*60}%;width:2px;height:2px;border-radius:50%;background:#fff;opacity:${.4+Math.random()*.6}"></i>`).join('')}</div>
+    <svg viewBox="0 0 400 120" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:16vh">
+      <path id="morro" d="M0 70 C80 40 140 60 200 55 C270 48 330 30 400 50 L400 120 L0 120Z"/></svg>
+    <svg viewBox="0 0 80 100" style="position:absolute;right:6%;bottom:9vh;width:90px;height:auto">
+      <path id="tronco" d="M37 100 C38 85 37 76 34 68 L39 67 C41 74 43 76 46 68 L50 70 C45 78 43 86 44 100Z"/>
+      <circle id="copa" cx="40" cy="44" r="30"/></svg>`;
+  if(tipo==='cresce') C.innerHTML=`
+    <svg viewBox="0 0 200 260" style="position:absolute;right:-10px;bottom:0;width:min(46vw,240px);height:auto;opacity:.9">
+      <ellipse cx="100" cy="252" rx="70" ry="10" fill="#8A6B4A" opacity=".35"/>
+      <ellipse id="g-semente" cx="100" cy="246" rx="7" ry="5" fill="#8A6B4A"/>
+      <path id="g-caule" d="M100 250 C100 210 98 170 100 120" stroke="#6F8F5A" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+      <g id="g-folhas" style="transform-origin:100px 170px;transform:scale(0)">
+        <path d="M100 190 C80 182 66 170 62 156 C80 158 94 170 100 190Z" fill="#7FA66A"/>
+        <path d="M100 172 C120 164 134 152 138 138 C120 140 106 152 100 172Z" fill="#6F9A5C"/></g>
+      <g id="g-copa" style="transform-origin:100px 110px;transform:scale(0)">
+        <circle cx="100" cy="100" r="52" fill="#4F7F63"/><circle cx="66" cy="114" r="32" fill="#3E6E53"/><circle cx="134" cy="114" r="32" fill="#3E6E53"/></g>
+      <g id="g-flores" style="opacity:0">${[[78,90],[118,84],[100,120],[70,122],[134,118]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff"/><circle cx="${p[0]}" cy="${p[1]}" r="2" fill="#F2C94C"/>`).join('')}</g>
+      <g id="g-frutos" style="opacity:0">${[[80,96],[116,90],[100,122],[72,124],[132,120]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${c}" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+    </svg>`;
+  if(tipo==='estacoes'){
+    C.innerHTML=Array.from({length:22},()=>{const l=Math.random()*100,d=8+Math.random()*10,dl=-Math.random()*18,s=.7+Math.random()*.8;
+      return `<span class="part" style="position:absolute;left:${l}%;top:-30px;font-size:${16*s}px;animation:cai ${d}s linear ${dl}s infinite"></span>`}).join('')+
+      `<style>@keyframes cai{0%{transform:translateY(-5vh) rotate(0)}100%{transform:translateY(110vh) translateX(40px) rotate(320deg)}}</style>`;
+  }
+  if(tipo==='girassois'){
+    const xs=[30,85,140,200,255,310,370], hs=[150,190,170,210,165,195,150];
+    C.innerHTML=`<div id="sol-g" style="position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#FFF4C8,#FFC94A);box-shadow:0 0 80px 30px rgba(255,201,74,.45)"></div>
+    <svg id="gir" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:38vh">
+      <path d="M0 270 C100 255 300 262 400 250 L400 300 L0 300Z" fill="#9CBF6E"/>
+      ${xs.map((x,i)=>`<g data-x="${x}" data-h="${hs[i]}"><line x1="${x}" y1="300" x2="${x}" y2="300" stroke="#5E8A3A" stroke-width="5" stroke-linecap="round"/>
+        <g class="cab">${Array.from({length:14},(_,k)=>`<ellipse cx="0" cy="-17" rx="5" ry="11" fill="#F5C02E" transform="rotate(${k*360/14})"/>`).join('')}<circle r="11" fill="#7A4E21"/></g></g>`).join('')}
+    </svg>`;
+  }
+  if(tipo==='pinceladas'){
+    const T=[['M-20 120 C100 100 250 140 420 110','#BFD7E6',70,.02,.7],['M-20 190 C120 170 260 210 420 180','#D5E5EE',60,.08,.7],
+      ['M300 140 a30 30 0 1 1 -0.1 0',rgb(tint(c,.55)),18,.15,.9],['M-20 560 C80 500 180 520 260 540 C320 555 380 520 420 530','#A9C49A',40,.24,.75],
+      ['M-20 640 C90 600 200 640 300 610 C360 595 400 615 420 610','#7FA66A',50,.32,.8],['M140 800 C170 720 250 690 230 630','#9CC3D9',26,.4,.8],
+      ['M80 610 C82 570 78 530 84 490','#7A5A3C',12,.48,.95],['M40 480 C50 430 120 420 130 470','#4F7F63',34,.54,.9],
+      ['M45 460 C70 410 110 405 125 450 C130 480 60 500 45 460','#3E6E53',26,.6,.9],['M60 440 C80 420 100 425 110 445','#6F9A5C',22,.65,.9],
+      ['M64 455 a6 6 0 1 1 -0.1 0',c,11,.72,1],['M98 438 a6 6 0 1 1 -0.1 0',c,11,.76,1],['M114 470 a6 6 0 1 1 -0.1 0',c,11,.8,1],['M80 478 a6 6 0 1 1 -0.1 0',c,11,.84,1],
+      ['M200 700 l6 -14 M230 715 l-4 -14 M320 690 l5 -12 M360 705 l-3 -13','#E8B4C4',7,.9,.9]];
+    C.innerHTML=`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+      ${T.map(t=>`<path class="pc" data-t="${t[3]}" d="${t[0]}" stroke="${t[1]}" stroke-width="${t[2]}" stroke-opacity="${t[4]}" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('')}</svg>`;
+  }
+  if(tipo==='estrelas'){
+    const st=Array.from({length:80},()=>({x:Math.random()*400,y:Math.random()*560,r:.6+Math.random()*1.6,t:Math.random()*.8}));
+    const cs=[[[60,120],[95,90],[140,105],[170,70],[210,85]],[[250,260],[290,230],[320,270],[300,310],[260,300]],[[80,380],[120,350],[160,390],[200,360]]];
+    C.innerHTML=`<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMin slice" style="position:absolute;inset:0;width:100%;height:100%">
+      ${st.map(s=>`<circle class="st" data-t="${s.t.toFixed(3)}" cx="${s.x}" cy="${s.y}" r="${s.r}" fill="#fff" opacity="0"/>`).join('')}
+      ${cs.map((cn,i)=>`<polyline class="cn" data-t="${.35+i*.15}" points="${cn.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#E9E4FF" stroke-width="1" stroke-opacity=".55" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        ${cn.map(p=>`<circle class="st" data-t="${(.3+i*.15).toFixed(2)}" cx="${p[0]}" cy="${p[1]}" r="2.4" fill="#fff" opacity="0"/>`).join('')}`).join('')}
+    </svg><div id="brilho" style="position:absolute;left:50%;bottom:-30vh;width:120vw;height:60vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,${c}66,transparent);opacity:0"></div>`;
+  }
+  if(tipo==='dente'){
+    const Q=28, sem=Array.from({length:Q},(_,i)=>{const a=-80+i*(160/(Q-1))+(Math.random()*6-3);
+      return `<div class="sem" data-i="${i}" style="--a:${a}deg;--dx:${40+Math.random()*60}vw;--dy:${-(30+Math.random()*50)}vh;--d:${10+Math.random()*8}s"></div>`;}).join('');
+    C.innerHTML=`<style>
+      .sem{position:absolute;left:78px;bottom:calc(22vh + 96px);width:2px;height:22px;background:linear-gradient(#fff,#cfcfc4);transform-origin:50% 100%;transform:rotate(var(--a)) translateY(-14px)}
+      .sem::before{content:'';position:absolute;left:-7px;top:-12px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff 30%,rgba(255,255,255,.2) 70%,transparent)}
+      .sem.voa{animation:voa var(--d) ease-in-out forwards}
+      @keyframes voa{0%{transform:rotate(var(--a)) translateY(-14px)}30%{transform:translate(calc(var(--dx)*.3),calc(var(--dy)*.4)) rotate(10deg)}60%{transform:translate(calc(var(--dx)*.65),calc(var(--dy)*.6)) rotate(-8deg)}100%{transform:translate(var(--dx),var(--dy)) rotate(5deg);opacity:0}}
+      .capim{transform-origin:50% 100%;animation:balanca 4s ease-in-out infinite}
+      @keyframes balanca{50%{transform:skewX(4deg)}}</style>
+      <svg viewBox="0 0 400 120" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:24vh">
+        <path class="capim" d="M0 120 L0 60 C40 40 60 70 100 50 C150 30 180 60 230 45 C290 30 330 55 400 40 L400 120Z" fill="#B7D3A0"/>
+        <path class="capim" style="animation-delay:-2s" d="M0 120 L0 85 C60 70 120 90 200 75 C270 62 330 85 400 72 L400 120Z" fill="#9CC28A"/></svg>
+      <svg style="position:absolute;left:60px;bottom:calc(22vh - 10px);width:40px;height:120px" viewBox="0 0 40 120"><path d="M20 120 C22 90 16 60 20 14" stroke="#7FA66A" stroke-width="3" fill="none"/><circle cx="20" cy="12" r="4" fill="#C9B98F"/></svg>
+      ${sem}`;
+  }
+  if(tipo==='montanha'){
+    const L=[['#D7DFEA','M0 260 L60 190 L110 220 L170 150 L230 210 L290 160 L350 200 L400 170 L400 400 L0 400Z'],
+             ['#AFC0D4','M0 300 L50 250 L120 280 L190 210 L260 270 L320 230 L400 260 L400 400 L0 400Z'],
+             ['#7F98B4','M0 330 L70 290 L140 320 L210 270 L280 315 L350 285 L400 310 L400 400 L0 400Z'],
+             ['#56718F','M0 360 L90 330 L170 355 L250 325 L330 350 L400 335 L400 400 L0 400Z']];
+    C.innerHTML=L.map((l,i)=>`<svg class="mt" data-k="${[6,14,26,42][i]}" viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:60vh"><path d="${l[1]}" fill="${l[0]}"/></svg>`).join('')+
+      `<svg id="cume" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh">
+        <path d="M0 300 L120 200 L170 150 L200 120 L230 150 L290 210 L400 300Z" fill="#3E5470"/>
+        <path d="M200 120 L188 132 L196 136 L204 128 L212 134 L200 120Z" fill="#fff" opacity=".9"/>
+        <line x1="200" y1="120" x2="200" y2="70" stroke="#2B2B2B" stroke-width="3"/>
+        <path d="M200 72 L236 82 L200 94Z" fill="${c}"/></svg>`;
+  }
+  if(tipo==='amadurece') C.innerHTML=`
+    <div id="b1" style="position:absolute;width:70vmax;height:70vmax;border-radius:50%;left:-25vmax;top:-20vmax;filter:blur(60px);opacity:.55"></div>
+    <div id="b2" style="position:absolute;width:60vmax;height:60vmax;border-radius:50%;right:-25vmax;bottom:-20vmax;filter:blur(70px);opacity:.5"></div>
+    <svg viewBox="0 0 60 70" style="position:absolute;right:16px;bottom:56px;width:54px">
+      <path d="M30 14 C31 8 34 4 38 2" stroke="#6B4E33" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M33 8 C40 2 50 4 54 9 C46 13 38 12 33 8Z" fill="#6F9A5C"/>
+      <circle id="fruta" cx="30" cy="42" r="24"/></svg>`;
+  atualizarFundo();
+}
+
+function atualizarFundo(){
+  const tipo=fundoAtual; if(!tipo||tipo==='home') return;
+  const max=document.documentElement.scrollHeight-innerHeight, p=clamp(scrollY/(max||1));
+  const c=FRUTOS.find(f=>f.id===atual).cor, F=fundo(), g=id=>document.getElementById(id);
+  let escuro=false;
+  if(tipo==='dia'){
+    const topo=rampa(['#F6D9C6','#FCE9D2','#E4F0F6','#F7E2B6','#E9A98B','#2D3459'],p);
+    const base=rampa(['#FFF4E8','#FFF8EC','#F7FAF6','#FCEFD6','#F6CDB4','#4B4470'],p);
+    F.style.background=`linear-gradient(180deg,${rgb(mix(topo,tint(c,.35),.18))},${rgb(base)})`;
+    const ang=Math.PI*(1-p), a=g('astro');
+    a.style.left=`calc(${50-44*Math.cos(ang)}% - 45px)`; a.style.top=`${62-48*Math.sin(ang)}%`;
+    a.style.background=p<.82?`radial-gradient(circle,#FFF6D5,${rgb(mix('#FFD58A','#F08A5D',clamp((p-.5)/.3)))})`:'radial-gradient(circle,#FFFFFF,#DCE3F5)';
+    a.style.boxShadow=p<.82?'0 0 60px 20px rgba(255,214,140,.45)':'0 0 40px 10px rgba(220,227,245,.35)';
+    g('estrelas').style.opacity=clamp((p-.78)/.15);
+    const verde=rgb(mix(mix('#9CBF8E','#3E6E53',.3),'#1E2440',clamp((p-.7)/.3)));
+    g('morro').setAttribute('fill',verde); g('copa').setAttribute('fill',verde);
+    g('tronco').setAttribute('fill',rgb(mix('#7A5A3C','#1E2440',clamp((p-.7)/.3))));
+    escuro=p>.86;
+  }
+  if(tipo==='cresce'){
+    F.style.background=`linear-gradient(180deg,${rgb(mix('#FBF8F1',tint(c,.16),p))},${rgb(mix('#F3EDE0',tint(c,.28),p))})`;
+    g('g-semente').style.opacity=1-clamp(p/.15);
+    g('g-caule').style.strokeDashoffset=140*(1-clamp((p-.05)/.25));
+    g('g-folhas').style.transform=`scale(${clamp((p-.2)/.15)})`;
+    g('g-copa').style.transform=`scale(${clamp((p-.35)/.2)})`;
+    g('g-flores').style.opacity=clamp((p-.55)/.1)*(1-clamp((p-.75)/.08));
+    g('g-frutos').style.opacity=clamp((p-.78)/.12);
+  }
+  if(tipo==='estacoes'){
+    const bg=rampa(['#FCEFF3','#EEF6E6','#FBEBD3',tint(c,.2)],p);
+    F.style.background=`linear-gradient(180deg,${rgb(bg)},${rgb(mix(bg,'#FFFFFF',.5))})`;
+    const fase=p<.25?0:p<.5?1:p<.75?2:3, C=camada();
+    if(C.dataset.fase!=fase){C.dataset.fase=fase; const sim=['🌸','🍃','🍂','●'][fase];
+      C.querySelectorAll('.part').forEach(s=>{s.textContent=sim;s.style.color=fase===3?c:'';s.style.opacity=fase===3?.55:.7;});}
+  }
+  if(tipo==='girassois'){
+    F.style.background=`linear-gradient(180deg,${rgb(rampa(['#FBE6CC','#FDF0CF','#FFF7DC','#FCE7B4'],p))},${rgb(rampa(['#FFF6E6','#FFFBEA','#FFFDF2','#FFF3D6'],p))})`;
+    const sx=10+60*p, sy=72-56*Math.sin(Math.PI*p*.5), sol=g('sol-g');
+    sol.style.left=`calc(${sx}% - 55px)`; sol.style.top=`${sy}%`;
+    document.querySelectorAll('#gir > g').forEach((gg,i)=>{
+      const x=+gg.dataset.x, h=+gg.dataset.h, k=clamp((p-i*.05)/.35), y=300-h*k;
+      gg.querySelector('line').setAttribute('y2',y);
+      gg.querySelector('.cab').setAttribute('transform',`translate(${x} ${y}) rotate(${Math.max(-35,Math.min(35,(sx*4-x)*.12))}) scale(${k})`);
+    });
+  }
+  if(tipo==='pinceladas'){
+    F.style.background=`linear-gradient(180deg,#FBF7EE,${rgb(mix('#F6EFE2',tint(c,.2),p))})`;
+    document.querySelectorAll('.pc').forEach(e=>e.setAttribute('stroke-dashoffset',1-clamp((p-+e.dataset.t)/.07)));
+  }
+  if(tipo==='estrelas'){
+    F.style.background=`linear-gradient(180deg,${rgb(rampa(['#8D96C4','#4A5487','#232B57','#121836'],p))},${rgb(rampa(['#F0C3B0','#8A80AE','#3A3F70','#26204A'],p))})`;
+    document.querySelectorAll('#camada .st').forEach(e=>e.setAttribute('opacity',clamp((p-+e.dataset.t)/.06)));
+    document.querySelectorAll('.cn').forEach(e=>e.setAttribute('stroke-dashoffset',1-clamp((p-+e.dataset.t)/.12)));
+    g('brilho').style.opacity=clamp((p-.8)/.2);
+    escuro=p>.12;
+  }
+  if(tipo==='dente'){
+    F.style.background=`linear-gradient(180deg,${rgb(mix(rampa(['#E9F3F0','#E2EEF6','#ECEFFA','#F5EEF4'],p),tint(c,.3),.12))},#FBFCF8)`;
+    const sem=document.querySelectorAll('.sem'), Q=sem.length;
+    sem.forEach(e=>e.classList.toggle('voa',p>.08+(+e.dataset.i/Q)*.85));
+  }
+  if(tipo==='montanha'){
+    F.style.background=`linear-gradient(180deg,${rgb(rampa(['#F3DCD0','#DCEAF6','#BFDCF5','#F6D9A8'],p))},${rgb(rampa(['#FBF1EA','#F2F7FB','#E6F1FA','#FCEFD8'],p))})`;
+    document.querySelectorAll('.mt').forEach(e=>e.style.transform=`translateY(${p*+e.dataset.k}vh)`);
+    g('cume').style.transform=`translateY(${(1-clamp((p-.72)/.25))*45}vh)`;
+  }
+  if(tipo==='amadurece'){
+    const fr=rampa(['#A8C98E','#C9CF7E',c],p);
+    F.style.background=rgb(mix('#FFFFFF',fr,.12));
+    g('b1').style.background=rgb(mix('#FFFFFF',fr,.45));
+    g('b2').style.background=rgb(mix('#FFFFFF',rampa(['#CFE3BE',c],p),.4));
+    g('fruta').setAttribute('fill',rgb(fr));
+  }
+  document.body.classList.toggle('escuro',escuro);
+}
+
+/* =====================================================================
+   ESTADO DA TELA
+   ===================================================================== */
+let tela='home';                      // 'home' ou 'licao'
+let atual='amor'; try{atual=localStorage.getItem('fruto-atual')||'amor'}catch(e){}
+const B=()=>`licoes/${atual}/`;
+const concluida=id=>getP(`licoes/${id}/concluida`);
+const txt=p=>String(getP(p)||'').trim();
+
+function faltando(){
+  const L=LICOES[atual]; if(!L) return [];
+  const f=[], b=B();
+  L.perguntas.forEach((q,i)=>{
+    ['ele','ela'].forEach(p=>{const r=getP(b+`p${i}/${p}`)||{};
+      if(!String(r.texto||'').trim()||!r.pronto) f.push(`Pergunta ${i+1}: resposta ${ART[p]} ${N(p)}`);});
+    if(!txt(b+`p${i}/resumo`)) f.push(`Pergunta ${i+1}: resumo juntos`);
+  });
+  if(!txt(b+'exemplo/personagem')) f.push('Exemplo bíblico: personagem');
+  if(!txt(b+'exemplo/como')) f.push('Exemplo bíblico: como mostrou a qualidade');
+  if(!txt(b+'exemplo/ref')) f.push('Exemplo bíblico: texto bíblico');
+  CONVERSEM.forEach(c=>{if(!txt(b+'conversem/'+c.id)) f.push('Conversem: '+c.titulo.toLowerCase());});
+  return f;
+}
+const TOTAL=()=>LICOES[atual]?LICOES[atual].perguntas.length*3+6:0;
+function comecada(id){const l=getP('licoes/'+id); return !!(l&&Object.keys(l).some(k=>k!=='concluida'));}
+
+/* =====================================================================
+   TELA INICIAL
+   ===================================================================== */
+function arvoreHome(){
+  const pos=[[72,72],[100,48],[128,72],[52,102],[86,94],[116,96],[150,104],[74,130],[128,132]];
+  return `<svg class="arv-home" viewBox="0 0 200 215" role="img" aria-label="Árvore com os nove frutos">
+    <path d="M92 212 C94 180 92 160 86 140 L96 138 C100 152 104 156 112 140 L120 144 C110 162 106 182 108 212 Z" fill="#7A5A3C"/>
+    <ellipse cx="100" cy="212" rx="60" ry="5" fill="#8A6B4A" opacity=".25"/>
+    <circle cx="100" cy="96" r="66" fill="#3E6E53"/><circle cx="58" cy="110" r="42" fill="#2E5A45"/>
+    <circle cx="142" cy="112" r="42" fill="#2E5A45"/><circle cx="100" cy="62" r="46" fill="#4F7F63"/>
+    ${pos.map((p,i)=>{const f=FRUTOS[i], ok=!!concluida(f.id);
+      return `<g class="fh ${ok?'ok':'pend'}" data-abrir="${f.id}">
+        <circle class="fruta" cx="${p[0]}" cy="${p[1]}" r="10" fill="${ok?f.cor:'#FFFFFF'}" fill-opacity="${ok?1:.85}" stroke="${ok?'#fff':f.cor}" stroke-width="${ok?2.5:2}" ${ok?'':'stroke-dasharray="3 2.4"'}/>
+        ${ok?`<path d="M${p[0]-4} ${p[1]} l3 3 l5 -6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:''}
+        <circle cx="${p[0]}" cy="${p[1]}" r="16" fill="transparent"/></g>`;}).join('')}
+  </svg>`;
+}
+const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function rHome(){
+  const feitos=FRUTOS.filter(f=>concluida(f.id)).length;
+  const item=(f,i)=>{const c=concluida(f.id), L=LICOES[f.id];
+    const tag=c?`✓ Estudada · ${new Date(c.em||Date.now()).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}`:'Pendente';
+    return `<button class="item ${c?'ok':''}" style="--k:${f.cor}" data-abrir="${f.id}">
+      <span class="bola">${c?'✓':i+1}</span>
+      <span class="tx"><b>${f.nome}</b><small>${esc(L.subtitulo)}</small>${!c&&comecada(f.id)?'<span class="and">Em andamento</span>':''}</span>
+      <span class="tag">${tag}</span></button>`;};
+  const pend=FRUTOS.map((f,i)=>[f,i]).filter(([f])=>!concluida(f.id)), est=FRUTOS.map((f,i)=>[f,i]).filter(([f])=>concluida(f.id));
+  return `<section class="home">
+    ${Store.modo==='local'?`<div class="aviso-modo"><b>Modo teste:</b> o Firebase ainda não foi configurado, então as respostas ficam só neste aparelho. Para testar os dois lados, abra o arquivo em duas abas: escolha ${N('ele')} numa e ${N('ela')} na outra.</div>`:''}
+    <div class="kick" style="margin-top:12px">Estudo do casal</div>
+    <h1>Fruto do espírito</h1>
+    <div class="kd">${N('ele')}<span>&amp;</span>${N('ela')}</div>
+    ${arvoreHome()}
+    <p class="vers">Toque num fruto para estudar. ${chip('Gál. 5:22, 23')}</p>
+    <div class="resumo-home"><b>${feitos}<small style="font-size:15px;color:var(--soft)">/9</small></b>
+      <div style="flex:1"><div style="font:700 13px 'Nunito Sans';color:var(--soft);margin-bottom:6px">${feitos===9?'Vocês estudaram todo o fruto do espírito! 🎉':feitos===1?'1 qualidade estudada':feitos+' qualidades estudadas'}</div>
+      <div class="barra"><i style="width:${feitos/9*100}%"></i></div></div></div>
+    ${pend.length?`<div class="grupo">Pendentes · ${pend.length}</div><div class="lista">${pend.map(([f,i])=>item(f,i)).join('')}</div>`:''}
+    ${est.length?`<div class="grupo">Estudadas · ${est.length}</div><div class="lista">${est.map(([f,i])=>item(f,i)).join('')}</div>`:''}
+    ${instalado()?'':'<a class="instalar-link" href="instalar.html">📲 Instalar no celular</a>'}
+  </section>`;
+}
+
+/* =====================================================================
+   LIÇÃO
+   ===================================================================== */
+function arvore(idx){
+  const pos=[[72,70],[100,50],[128,70],[56,98],[86,92],[116,94],[146,100],[78,124],[124,126]];
+  return `<svg class="arvore" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M92 196 C94 168 92 150 86 134 L96 132 C100 146 104 150 112 134 L120 138 C110 154 106 170 108 196 Z" fill="#7A5A3C"/>
+    <circle cx="100" cy="92" r="62" fill="#3E6E53"/><circle cx="62" cy="104" r="40" fill="#2E5A45"/>
+    <circle cx="140" cy="106" r="40" fill="#2E5A45"/><circle cx="100" cy="62" r="42" fill="#4F7F63"/>
+    ${pos.map((p,i)=>{const on=i===idx;return `<circle ${on?'class="ativo"':''} cx="${p[0]}" cy="${p[1]}" r="${on?11:7}" fill="${FRUTOS[i].cor}" ${on?'stroke="#fff" stroke-width="3"':'opacity=".55"'}/>`}).join('')}</svg>`;
+}
+const head=(kick,titulo,intro)=>`<div class="kick">${kick}</div><h2>${titulo}</h2>${intro?`<p class="intro">${intro}</p>`:''}`;
+
+function rInicio(L,i){
+  return `<section id="inicio">
+    <div class="hero"><div>
+      <div class="kick">Fruto ${i+1} de 9</div>
+      <h1 class="${L.titulo.length>7?'longo':''}">${esc(L.titulo)}</h1><p class="sub">${esc(L.subtitulo)}</p>
+    </div>${arvore(i)}</div>
+    <div class="materia">
+      <div class="mat-top"><span class="mat-ico">📰</span><div><div class="kick">A matéria</div><div class="mat-fonte">${esc(L.fonte)}</div></div></div>
+      <h3 class="mat-tit">${esc(L.titulo)} — ${esc(L.subtitulo)}</h3>
+      <p class="mat-intro">${esc(L.intro)}</p>
+      <div class="mat-perg"><span>💭</span><p>${esc(L.reflexao)}</p></div>
+      <a class="mat-bt" href="${L.link}" target="_blank" rel="noopener">📖 Leia a matéria completa <b>↗</b></a>
+    </div>
+    <div class="nove">O fruto do espírito ${chip('Gál. 5:22, 23')}
+      <div class="ws">${FRUTOS.map(f=>f.id===atual?`<b>${f.nome}</b>`:`<span>${f.nome}</span>`).join('')}</div></div>
+  </section>`;
+}
+function rPerguntas(L){
+  const o=OUTRO();
+  return `<section class="sec" id="perguntas">${head('Estudo','Perguntas','Cada um responde no próprio celular. Quando os dois terminarem, as respostas aparecem.')}
+  ${L.perguntas.map((q,i)=>`<div class="card" data-p="${i}">
+    <div class="perg-top"><span class="num">${i+1}</span><div>
+      <h3>${esc(q.titulo)}</h3><p class="perg-q">${esc(q.pergunta)}</p>
+      <div class="refs">${(q.refs||[]).map(chip).join('')}</div></div></div>
+    <div class="duo">
+      <div class="resp minha" data-quem="${EU}">
+        <div class="resp-h"><span class="tag-quem">Você · ${N(EU)}</span><span class="st" id="st-${i}"></span></div>
+        <textarea data-campo="p${i}/${EU}/texto" data-minha="${i}" placeholder="Escreva sua resposta…"></textarea>
+        <div class="resp-a"><button class="bt" data-pronto="${i}">Mostrar resposta</button><button class="lnk" data-editar="${i}" hidden>Editar minha resposta</button></div>
+      </div>
+      <div class="resp outra" data-quem="${o}">
+        <div class="resp-h"><span class="tag-quem">${N(o)}</span></div>
+        <div class="outra-c" id="outra-${i}"></div>
+      </div>
+    </div>
+    <div class="ler" id="ler-${i}" hidden>🗣️ Agora ${N('ele')} lê a resposta ${ART.ela} ${N('ela')} em voz alta, e ${N('ela')} lê a ${ART.ele} ${N('ele')}.</div>
+    <div class="resumo travado" id="resumo-${i}">
+      <div class="resumo-h"><b>Conseguem resumir juntos?</b><span class="ind" data-ind="p${i}/resumo"></span></div>
+      <textarea data-campo="p${i}/resumo" data-comp="1" placeholder="Escrevam juntos um resumo das duas respostas…"></textarea>
+      <p class="trava-msg" id="trava-${i}">Libera quando os dois mostrarem as respostas.</p>
+    </div>
+  </div>`).join('')}</section>`;
+}
+function rExemplo(L){
+  return `<section class="sec" id="exemplo">${head('Na Bíblia','Exemplo bíblico','Escolham juntos um personagem bíblico que mostrou '+esc(L.titulo.toLowerCase())+'. O que um escreve aparece para o outro.')}
+  <div class="card">
+    <div class="campo"><label>Personagem <span class="ind" data-ind="exemplo/personagem"></span></label>
+      <input type="text" data-campo="exemplo/personagem" data-comp="1" placeholder="Nome do personagem"></div>
+    <div class="campo"><label>Como essa pessoa mostrou essa qualidade? <span class="ind" data-ind="exemplo/como"></span></label>
+      <textarea data-campo="exemplo/como" data-comp="1" placeholder="Contem o que ela fez…"></textarea></div>
+    <div class="campo"><label>Texto bíblico do relato <span class="ind" data-ind="exemplo/ref"></span></label>
+      <input type="text" data-campo="exemplo/ref" data-comp="1" placeholder="Ex.: Livro 1:1, 2">
+      <p class="dica">Mais de um texto? Separe com ponto e vírgula.</p>
+      <div class="prev-ref" id="prev-ref"></div></div>
+  </div></section>`;
+}
+function rConversem(L){
+  return `<section class="sec" id="conversem">${head('Conversem','Como podemos aplicar '+esc(L.titulo.toLowerCase())+'…','Resposta dos dois juntos: o que um escreve vai aparecendo para o outro.')}
+  <div class="conv">${CONVERSEM.map(c=>`<div class="card">
+    <h3><span>${c.icone} ${c.titulo}</span><span class="ind" data-ind="conversem/${c.id}"></span></h3>
+    <textarea data-campo="conversem/${c.id}" data-comp="1" placeholder="Escrevam juntos…"></textarea></div>`).join('')}</div></section>`;
+}
+const rTerminar=()=>`<section class="sec" id="terminar"><div class="card term" id="term"></div></section>`;
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+function render(){
+  $('#eu-nome').textContent=EU?N(EU):'Quem é você?';
+  $('#eu-chip').style.background=EU?`var(--${EU})`:'';
+  $('#bt-ele').textContent=N('ele'); $('#bt-ela').textContent=N('ela');
+  $('#quem').hidden=!!EU;
+  const home=tela==='home'||!EU;
+  $('#voltar').hidden=home; $('#nav-licao').hidden=home; $('#progw').hidden=home;
+  if(home){
+    document.documentElement.style.setProperty('--c','#2E5A45');
+    document.documentElement.style.setProperty('--ct','#2E5A451C');
+    $('#app').innerHTML=`<div id="home-c"></div>`;
+    montarFundo('home');
+  }else{
+    const i=FRUTOS.findIndex(f=>f.id===atual), f=FRUTOS[i], L=LICOES[atual];
+    document.documentElement.style.setProperty('--c',f.cor);
+    document.documentElement.style.setProperty('--ct',f.cor+'1C');
+    $('#app').innerHTML=rInicio(L,i)+rPerguntas(L)+rExemplo(L)+rConversem(L)+rTerminar();
+    montarFundo(f.fundo,f.cor);
+  }
+  observar(); aplicar();
+}
+function abrirLicao(id){atual=id; tela='licao'; try{localStorage.setItem('fruto-atual',atual)}catch(x){} render(); scrollTo({top:0}); atualizarFundo();}
+function irHome(){tela='home'; render(); scrollTo({top:0});}
+
+function setHTML(el,h){if(el&&el.__h!==h){el.innerHTML=h;el.__h=h;}}
+function aplicar(){
+  if(tela==='home'||!EU){setHTML($('#home-c'),rHome()); return;}
+  setHTML($('#frutos'),FRUTOS.map((x,i)=>`<button class="fr ${x.id===atual?'on':''} ${concluida(x.id)?'ok':''}" style="--k:${x.cor}" data-abrir="${x.id}"><span class="dot"></span>${i+1}. ${x.nome}</button>`).join(''));
+  const L=LICOES[atual], b=B(), o=OUTRO();
+
+  L.perguntas.forEach((q,i)=>{
+    const me=getP(b+`p${i}/${EU}`)||{}, ot=getP(b+`p${i}/${o}`)||{}, ambos=!!(me.pronto&&ot.pronto);
+    const ta=document.querySelector(`[data-minha="${i}"]`); if(!ta) return;
+    ta.readOnly=!!me.pronto;
+    const bp=document.querySelector(`[data-pronto="${i}"]`);
+    bp.hidden=!!me.pronto;
+    document.querySelector(`[data-editar="${i}"]`).hidden=!(me.pronto&&!ot.pronto);
+    $('#st-'+i).textContent=ambos?'✓ Mostrada':me.pronto?`Aguardando ${N(o)}…`:'';
+    let h;
+    if(ambos) h=`<div class="outra-txt">${esc(ot.texto)}</div><div class="voz">🗣️ Você lê esta resposta em voz alta</div>`;
+    else if(ot.pronto) h=`<p class="st-o ok">✓ ${N(o)} terminou. A resposta aparece quando você mostrar a sua.</p>`;
+    else if(outroDigitando(`p${i}/${o}/texto`)) h=`<p class="st-o dig">✍️ ${N(o)} está escrevendo<span class="dots">…</span></p>`;
+    else if(String(ot.texto||'').trim()) h=`<p class="st-o">${N(o)} começou a responder.</p>`;
+    else h=`<p class="st-o">${N(o)} ainda não começou.</p>`;
+    setHTML($('#outra-'+i),h);
+    $('#ler-'+i).hidden=!ambos;
+    $('#resumo-'+i).classList.toggle('travado',!ambos);
+    $('#trava-'+i).hidden=ambos;
+    document.querySelector(`[data-campo="p${i}/resumo"]`).dataset.trava=ambos?'':'1';
+  });
+  document.querySelectorAll('[data-campo]').forEach(el=>{
+    const c=el.dataset.campo, v=String(getP(b+c)??'');
+    if(document.activeElement!==el && el.value!==v) el.value=v;
+    if(el.dataset.comp){
+      const od=outroDigitando(c);
+      el.readOnly=od||!!el.dataset.trava;
+      const ind=document.querySelector(`[data-ind="${c}"]`);
+      if(ind) ind.textContent=od?`✍️ ${N(o)} está digitando…`:'';
+    }
+  });
+  L.perguntas.forEach((q,i)=>{const ta=document.querySelector(`[data-minha="${i}"]`),bp=document.querySelector(`[data-pronto="${i}"]`); if(ta&&bp) bp.disabled=!ta.value.trim();});
+  const pr=$('#prev-ref'); if(pr) setHTML(pr,refsDigitadas((document.querySelector('[data-campo="exemplo/ref"]')||{}).value));
+
+  const falta=faltando(), tot=TOTAL(), feitos=tot-falta.length;
+  $('#prog').style.width=(feitos/tot*100)+'%'; $('#progt').textContent=feitos+'/'+tot;
+  const term=$('#term');
+  if(term){
+    const c=concluida(atual), idx=FRUTOS.findIndex(f=>f.id===atual);
+    const prox=FRUTOS.slice(idx+1).concat(FRUTOS.slice(0,idx)).find(f=>!concluida(f.id));
+    term.classList.toggle('feito-ok',!!c);
+    if(c){
+      setHTML(term,`<h3>✓ Lição concluída!</h3><p>Estudada em ${new Date(c.em||Date.now()).toLocaleDateString('pt-BR')}.</p>
+        <div class="bts"><button class="bt sec2" data-home>Voltar ao início</button>${prox?`<button class="bt" data-abrir="${prox.id}">Próxima: ${prox.nome} →</button>`:''}</div>`);
+    }else{
+      setHTML(term,`<h3>Terminar lição</h3>
+        ${falta.length?`<p class="intro">Para marcar como estudada, falta:</p><ul class="falta">${falta.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`
+                      :'<p class="intro">Tudo respondido! Toquem para marcar esta qualidade como estudada.</p>'}
+        <button class="bt bt-term" data-terminar ${falta.length?'disabled':''}>Terminar lição</button>`);
+    }
+  }
+}
+
+let obs;
+function observar(){
+  if(obs) obs.disconnect();
+  obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    document.querySelectorAll('#secs a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));
+  }}),{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>obs.observe(s));
+}
+
+/* =====================================================================
+   EVENTOS
+   ===================================================================== */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-home],[data-abrir],[data-eu],[data-trocar-eu],[data-pronto],[data-editar],[data-terminar]');
+  if(!t) return;
+  if(t.hasAttribute('data-home')) return irHome();
+  if(t.dataset.abrir){ if(!EU){$('#quem').hidden=false; return;} return abrirLicao(t.dataset.abrir); }
+  if(t.dataset.eu){EU=t.dataset.eu; try{localStorage.setItem('fruto-eu',EU)}catch(x){} render(); return;}
+  if(t.hasAttribute('data-trocar-eu')){$('#quem').hidden=false; return;}
+  const b=B();
+  if(t.dataset.pronto!==undefined){const i=t.dataset.pronto, ta=document.querySelector(`[data-minha="${i}"]`);
+    if(!ta.value.trim()) return; clearTimeout(timers[b+`p${i}/${EU}/texto`]);
+    gravar(b+`p${i}/${EU}/texto`,ta.value); gravar(b+`p${i}/${EU}/pronto`,true); return;}
+  if(t.dataset.editar!==undefined){gravar(b+`p${t.dataset.editar}/${EU}/pronto`,false); document.querySelector(`[data-minha="${t.dataset.editar}"]`).focus(); return;}
+  if(t.hasAttribute('data-terminar')){if(faltando().length) return; gravar(b+'concluida',{em:Date.now(),por:EU}); return;}
+});
+document.addEventListener('input',e=>{
+  const el=e.target, c=el.dataset&&el.dataset.campo; if(!c||el.readOnly) return;
+  gravarDepois(B()+c,el.value); avisarDigitando(c);
+  if(el.dataset.minha!==undefined){const bp=document.querySelector(`[data-pronto="${el.dataset.minha}"]`); if(bp) bp.disabled=!el.value.trim();}
+  if(c==='exemplo/ref') setHTML($('#prev-ref'),refsDigitadas(el.value));
+});
+document.addEventListener('focusout',e=>{const el=e.target,c=el.dataset&&el.dataset.campo; if(c&&!el.readOnly&&timers[B()+c]){clearTimeout(timers[B()+c]); gravar(B()+c,el.value);}});
+addEventListener('scroll',()=>requestAnimationFrame(atualizarFundo),{passive:true});
+addEventListener('resize',atualizarFundo);
+setInterval(()=>{if(EU&&tela==='licao') aplicar();},1000);
+
+iniciarBanco();
+
+/* PWA: funciona offline e pode ser instalado */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('SW',e)));
+}
+</script>
+</body>
+</html>
