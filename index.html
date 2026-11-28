@@ -147,6 +147,16 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--ct);border-color:v
 textarea[readonly],input[readonly]{background:rgba(246,242,234,.75);color:#4a463d}
 .resp-a{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .bt{border:none;border-radius:12px;padding:10px 16px;font:800 14px 'Nunito Sans';background:var(--c);color:#fff}
+.zerar{text-align:center;margin:-10vh 0 var(--respiro)}
+.bt-zerar{border:1px solid rgba(179,64,47,.5);background:rgba(255,255,255,.7);color:#9A2F22;border-radius:99px;padding:9px 16px;font:800 13.5px 'Nunito Sans';backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mz .mz-ico{width:52px;height:52px;border-radius:50%;background:#FBE9E4;color:#B3402F;display:grid;place-items:center;font:800 26px 'Nunito Sans';margin:0 auto 10px}
+.mz h2{color:#9A2F22}
+.mz p{margin-bottom:18px}
+.mz-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mz-bts .bt{padding:13px}
+.acoes-campo{display:flex;justify-content:flex-end;margin-top:8px}
+.bt.salvo{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.bt.perigo{background:#B3402F}
 .bt.sec2{background:rgba(255,255,255,.7);color:var(--c);border:1px solid var(--c)}
 .bt:disabled{opacity:.4;cursor:default}
 .lnk{border:none;background:none;color:var(--soft);font:700 13px 'Nunito Sans';text-decoration:underline}
@@ -236,6 +246,14 @@ body.escuro .sec>.kick,body.escuro .sec>h2,body.escuro .sec>.intro,body.escuro .
 
 <main id="app"></main>
 
+<div class="quem" id="modal-zerar" hidden>
+  <div class="quem-box mz">
+    <div class="mz-ico">↺</div>
+    <h2 id="mz-tit"></h2>
+    <p id="mz-txt"></p>
+    <div class="mz-bts"><button class="bt sec2" data-zerar-nao>Cancelar</button><button class="bt perigo" data-zerar-sim>Sim, zerar</button></div>
+  </div>
+</div>
 <div class="quem" id="quem" hidden>
   <div class="quem-box">
     <h2>Quem está neste celular?</h2>
@@ -415,6 +433,11 @@ function gravar(p,v){
   if(Store.modo==='firebase') Store.ref.child(p).set(v);
   else{try{localStorage.setItem(LKEY,JSON.stringify(Store.dados))}catch(e){}}
   aplicar();
+}
+function apagar(p){
+  const ks=p.split('/'); let o=Store.dados; ks.slice(0,-1).forEach(k=>{o=o&&o[k];}); if(o) delete o[ks[ks.length-1]];
+  if(Store.modo==='firebase') Store.ref.child(p).remove();
+  else{try{localStorage.setItem(LKEY,JSON.stringify(Store.dados))}catch(e){}}
 }
 const timers={};
 function gravarDepois(p,v){setLocalP(p,v);clearTimeout(timers[p]);timers[p]=setTimeout(()=>gravar(p,v),350);}
@@ -701,7 +724,8 @@ function faltando(){
   CONVERSEM.forEach(c=>{if(!txt(b+'conversem/'+c.id)) f.push('Conversem: '+c.titulo.toLowerCase());});
   return f;
 }
-const editando={};   /* perguntas em que estou editando a resposta já mostrada */
+const editando={};
+   /* perguntas em que estou editando a resposta já mostrada */
 const TOTAL=()=>LICOES[atual]?LICOES[atual].perguntas.length*3+6:0;
 function comecada(id){const l=getP('licoes/'+id); return !!(l&&Object.keys(l).some(k=>k!=='concluida'));}
 
@@ -789,7 +813,7 @@ function rPerguntas(L){
       <div class="resp minha" data-quem="${EU}">
         <div class="resp-h"><span class="tag-quem">Você · ${N(EU)}</span><span class="st" id="st-${i}"></span></div>
         <textarea data-campo="p${i}/${EU}/texto" data-minha="${i}" placeholder="Escreva sua resposta…"></textarea>
-        <div class="resp-a"><button class="bt" data-pronto="${i}">Mostrar resposta</button><button class="lnk" data-editar="${i}" hidden>Editar minha resposta</button><button class="bt sec2" data-reeditar="${i}" hidden>✏️ Editar</button><button class="bt" data-salvar="${i}" hidden>Salvar</button></div>
+        <div class="resp-a"><button class="bt sec2" data-salvar-campo="p${i}/${EU}/texto" data-salvar-minha="${i}">Salvar</button><button class="bt" data-pronto="${i}">Mostrar resposta</button><button class="lnk" data-editar="${i}" hidden>Editar minha resposta</button><button class="bt sec2" data-reeditar="${i}" hidden>✏️ Editar</button><button class="bt" data-salvar="${i}" hidden>Salvar</button></div>
       </div>
       <div class="resp outra" data-quem="${o}">
         <div class="resp-h"><span class="tag-quem">${N(o)}</span></div>
@@ -800,6 +824,7 @@ function rPerguntas(L){
     <div class="resumo travado" id="resumo-${i}">
       <div class="resumo-h"><b>Conseguem resumir juntos?</b><span class="ind" data-ind="p${i}/resumo"></span></div>
       <textarea data-campo="p${i}/resumo" data-comp="1" placeholder="Escrevam juntos um resumo das duas respostas…"></textarea>
+      <div class="acoes-campo"><button class="bt sec2" data-salvar-campo="p${i}/resumo">Salvar</button></div>
       <p class="trava-msg" id="trava-${i}">Libera quando os dois mostrarem as respostas.</p>
     </div>
   </div>`).join('')}</section>`;
@@ -815,15 +840,17 @@ function rExemplo(L){
       <input type="text" data-campo="exemplo/ref" data-comp="1" placeholder="Ex.: Livro 1:1, 2">
       <p class="dica">Mais de um texto? Separe com ponto e vírgula.</p>
       <div class="prev-ref" id="prev-ref"></div></div>
+    <div class="acoes-campo"><button class="bt sec2" data-salvar-campo="exemplo/personagem,exemplo/como,exemplo/ref">Salvar</button></div>
   </div></section>`;
 }
 function rConversem(L){
   return `<section class="sec" id="conversem">${head('Conversem','Como podemos aplicar '+esc(L.titulo.toLowerCase())+'…','Resposta dos dois juntos: o que um escreve vai aparecendo para o outro.')}
   <div class="conv">${CONVERSEM.map(c=>`<div class="card">
     <h3><span>${c.icone} ${c.titulo}</span><span class="ind" data-ind="conversem/${c.id}"></span></h3>
-    <textarea data-campo="conversem/${c.id}" data-comp="1" placeholder="Escrevam juntos…"></textarea></div>`).join('')}</div></section>`;
+    <textarea data-campo="conversem/${c.id}" data-comp="1" placeholder="Escrevam juntos…"></textarea>
+    <div class="acoes-campo"><button class="bt sec2" data-salvar-campo="conversem/${c.id}">Salvar</button></div></div>`).join('')}</div></section>`;
 }
-const rTerminar=()=>`<section class="sec" id="terminar"><div class="card term" id="term"></div></section>`;
+const rTerminar=()=>`<section class="sec" id="terminar"><div class="card term" id="term"></div><div class="zerar" id="zerar"></div></section>`;
 
 /* =====================================================================
    RENDER
@@ -849,7 +876,7 @@ function render(){
   }
   observar(); aplicar();
 }
-function abrirLicao(id){atual=id; tela='licao'; try{localStorage.setItem('fruto-atual',atual)}catch(x){} render(); scrollTo({top:0}); atualizarFundo();}
+function abrirLicao(id){$('#modal-zerar').hidden=true; atual=id; tela='licao'; try{localStorage.setItem('fruto-atual',atual)}catch(x){} render(); scrollTo({top:0}); atualizarFundo();}
 function irHome(){tela='home'; render(); scrollTo({top:0});}
 
 function setHTML(el,h){if(el&&el.__h!==h){el.innerHTML=h;el.__h=h;}}
@@ -866,6 +893,7 @@ function aplicar(){
     const bp=document.querySelector(`[data-pronto="${i}"]`);
     bp.hidden=!!me.pronto;
     document.querySelector(`[data-editar="${i}"]`).hidden=!(me.pronto&&!ot.pronto);
+    document.querySelector(`[data-salvar-minha="${i}"]`).hidden=!!me.pronto;
     document.querySelector(`[data-reeditar="${i}"]`).hidden=!(ambos&&!editando[i]);
     document.querySelector(`[data-salvar="${i}"]`).hidden=!(ambos&&editando[i]);
     $('#st-'+i).textContent=ambos?(editando[i]?'Editando…':'✓ Mostrada'):me.pronto?`Aguardando ${N(o)}…`:'';
@@ -892,10 +920,14 @@ function aplicar(){
     }
   });
   L.perguntas.forEach((q,i)=>{const ta=document.querySelector(`[data-minha="${i}"]`),bp=document.querySelector(`[data-pronto="${i}"]`); if(ta&&bp) bp.disabled=!ta.value.trim();});
+  document.querySelectorAll('[data-salvar-campo]').forEach(bt=>{
+    bt.disabled=bt.dataset.salvarCampo.split(',').every(c=>{const el=document.querySelector(`[data-campo="${c}"]`);return !el||el.readOnly;});});
   const pr=$('#prev-ref'); if(pr) setHTML(pr,refsDigitadas((document.querySelector('[data-campo="exemplo/ref"]')||{}).value));
 
   const falta=faltando(), tot=TOTAL(), feitos=tot-falta.length;
   $('#prog').style.width=(feitos/tot*100)+'%'; $('#progt').textContent=feitos+'/'+tot;
+  const zr=$('#zerar');
+  if(zr) setHTML(zr,`<button class="bt-zerar" data-zerar>↺ Zerar e reiniciar lição</button>`);
   const term=$('#term');
   if(term){
     const c=concluida(atual), idx=FRUTOS.findIndex(f=>f.id===atual);
@@ -926,7 +958,7 @@ function observar(){
    EVENTOS
    ===================================================================== */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-home],[data-abrir],[data-eu],[data-trocar-eu],[data-pronto],[data-editar],[data-reeditar],[data-salvar],[data-terminar]');
+  const t=e.target.closest('[data-home],[data-abrir],[data-eu],[data-trocar-eu],[data-pronto],[data-editar],[data-reeditar],[data-salvar],[data-terminar],[data-zerar],[data-zerar-nao],[data-zerar-sim],[data-salvar-campo]');
   if(!t) return;
   if(t.hasAttribute('data-home')) return irHome();
   if(t.dataset.abrir){ if(!EU){$('#quem').hidden=false; return;} return abrirLicao(t.dataset.abrir); }
@@ -937,11 +969,28 @@ document.addEventListener('click',e=>{
     if(!ta.value.trim()) return; clearTimeout(timers[b+`p${i}/${EU}/texto`]);
     gravar(b+`p${i}/${EU}/texto`,ta.value); gravar(b+`p${i}/${EU}/pronto`,true); return;}
   if(t.dataset.editar!==undefined){gravar(b+`p${t.dataset.editar}/${EU}/pronto`,false); document.querySelector(`[data-minha="${t.dataset.editar}"]`).focus(); return;}
+  if(t.dataset.salvarCampo){
+    t.dataset.salvarCampo.split(',').forEach(c=>{const el=document.querySelector(`[data-campo="${c}"]`); if(!el||el.readOnly) return;
+      clearTimeout(timers[b+c]); delete timers[b+c]; gravar(b+c,el.value);});
+    document.activeElement&&document.activeElement.blur();
+    const txt0=t.dataset.txt||t.textContent; t.dataset.txt=txt0; t.textContent='✓ Salvo'; t.classList.add('salvo');
+    clearTimeout(t._tm); t._tm=setTimeout(()=>{t.textContent=txt0;t.classList.remove('salvo');},1600); return;}
   if(t.dataset.reeditar!==undefined){const i=t.dataset.reeditar; editando[i]=true; aplicar();
     const ta=document.querySelector(`[data-minha="${i}"]`); ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); return;}
   if(t.dataset.salvar!==undefined){const i=t.dataset.salvar, ta=document.querySelector(`[data-minha="${i}"]`);
     if(!ta.value.trim()) return; clearTimeout(timers[b+`p${i}/${EU}/texto`]); editando[i]=false; ta.blur();
     gravar(b+`p${i}/${EU}/texto`,ta.value); return;}
+  if(t.hasAttribute('data-zerar')){const L=LICOES[atual];
+    $('#mz-tit').textContent=`Zerar ${L.titulo}?`;
+    $('#mz-txt').textContent=`Isso apaga as respostas ${ART.ele} ${N('ele')} e ${ART.ela} ${N('ela')} nesta lição, os resumos, o exemplo bíblico e o Conversem, nos dois celulares. A lição volta a ficar pendente e não dá para desfazer.`;
+    $('#modal-zerar').hidden=false; return;}
+  if(t.hasAttribute('data-zerar-nao')){$('#modal-zerar').hidden=true; return;}
+  if(t.hasAttribute('data-zerar-sim')){
+    Object.keys(timers).filter(k=>k.startsWith(b)).forEach(k=>{clearTimeout(timers[k]);delete timers[k];});
+    Object.keys(editando).forEach(k=>delete editando[k]);
+    apagar(`licoes/${atual}`); apagar(`digitando/${atual}`);
+    $('#modal-zerar').hidden=true; document.activeElement&&document.activeElement.blur();
+    render(); scrollTo({top:0}); return;}
   if(t.hasAttribute('data-terminar')){if(faltando().length) return; gravar(b+'concluida',{em:Date.now(),por:EU}); return;}
 });
 document.addEventListener('input',e=>{
