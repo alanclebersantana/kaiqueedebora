@@ -1,6 +1,6 @@
 /* Fruto do espírito - K. D. — service worker
    Ao publicar uma versão nova dos arquivos, aumente o número abaixo. */
-const VERSAO = 'fruto-kd-v1';
+const VERSAO = 'fruto-kd-v2';
 const ARQUIVOS = [
   './', './index.html', './instalar.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
