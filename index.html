@@ -154,6 +154,8 @@ textarea[readonly],input[readonly]{background:rgba(246,242,234,.75);color:#4a463
 .mz p{margin-bottom:18px}
 .mz-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mz-bts .bt{padding:13px}
+.aviso-voltar{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:rgba(40,38,31,.9);color:#fff;border-radius:99px;padding:10px 18px;font:700 14px 'Nunito Sans';opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap}
+.aviso-voltar.on{opacity:1;transform:translate(-50%,0)}
 .acoes-campo{display:flex;justify-content:flex-end;margin-top:8px}
 .bt.salvo{background:var(--leaf);color:#fff;border-color:var(--leaf)}
 .bt.perigo{background:#B3402F}
@@ -246,6 +248,7 @@ body.escuro .sec>.kick,body.escuro .sec>h2,body.escuro .sec>.intro,body.escuro .
 
 <main id="app"></main>
 
+<div class="aviso-voltar" id="aviso-voltar" role="status"></div>
 <div class="quem" id="modal-zerar" hidden>
   <div class="quem-box mz">
     <div class="mz-ico">↺</div>
@@ -1005,6 +1008,29 @@ addEventListener('resize',atualizarFundo);
 setInterval(()=>{if(EU&&tela==='licao') aplicar();},1000);
 
 iniciarBanco();
+
+/* =====================================================================
+   VOLTAR NUNCA FECHA O APP (botão e gesto de voltar do Android)
+   Mantém sempre uma "página extra" no histórico: o voltar cai nela
+   e o app decide o que fazer, em vez de fechar.
+   ===================================================================== */
+let guarda=false;
+function armarVoltar(){ if(!guarda){ try{history.pushState({fkd:1},'',location.href);guarda=true;}catch(e){} } }
+['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,armarVoltar,{capture:true,passive:true}));
+armarVoltar();
+let avisoTm;
+function avisar(msg){const t=$('#aviso-voltar'); t.textContent=msg; t.classList.add('on'); clearTimeout(avisoTm); avisoTm=setTimeout(()=>t.classList.remove('on'),2200);}
+addEventListener('popstate',()=>{
+  guarda=false;
+  if(!$('#modal-zerar').hidden) $('#modal-zerar').hidden=true;
+  else if(!$('#quem').hidden && EU) $('#quem').hidden=true;
+  else if(tela==='licao') irHome();
+  else avisar('Você já está no início');
+  armarVoltar();
+});
+/* os atalhos do menu da lição rolam a página sem criar histórico */
+document.addEventListener('click',e=>{const a=e.target.closest('#secs a[href^="#"]'); if(!a) return;
+  e.preventDefault(); const alvo=document.querySelector(a.getAttribute('href')); if(alvo) alvo.scrollIntoView({behavior:'smooth'});});
 
 /* PWA: funciona offline e pode ser instalado */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
