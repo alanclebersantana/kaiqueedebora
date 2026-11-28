@@ -154,6 +154,16 @@ textarea[readonly],input[readonly]{background:rgba(246,242,234,.75);color:#4a463
 .mz p{margin-bottom:18px}
 .mz-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mz-bts .bt{padding:13px}
+.entrada{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:linear-gradient(180deg,#FBF4E6 0%,#F4EFDF 50%,#E3EED6 100%);transition:opacity .35s}
+.entrada.saindo{opacity:0;pointer-events:none}
+.entrada-ico{width:150px;height:150px;border-radius:36px;box-shadow:0 16px 40px rgba(46,90,69,.25);margin-bottom:22px}
+.entrada .kick{color:var(--leaf2)}
+.entrada h1{font-size:clamp(40px,11vw,60px);color:var(--leaf);margin-top:4px}
+.entrada-nomes{font-family:Fraunces,serif;font-size:22px;color:#8A6B4A;margin-top:4px}
+.entrada-nomes span{color:#C9A27A;margin:0 6px}
+.entrada-bt{margin-top:34px;border:none;border-radius:18px;padding:18px 40px;background:var(--leaf);color:#fff;font:800 18px 'Nunito Sans';box-shadow:0 10px 26px rgba(46,90,69,.35)}
+.versao{margin-top:22px;font-size:11px;color:#A79F8E;letter-spacing:.06em}
 .aviso-voltar{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:rgba(40,38,31,.9);color:#fff;border-radius:99px;padding:10px 18px;font:700 14px 'Nunito Sans';opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap}
 .aviso-voltar.on{opacity:1;transform:translate(-50%,0)}
 .acoes-campo{display:flex;justify-content:flex-end;margin-top:8px}
@@ -248,6 +258,13 @@ body.escuro .sec>.kick,body.escuro .sec>h2,body.escuro .sec>.intro,body.escuro .
 
 <main id="app"></main>
 
+<div class="entrada" id="entrada">
+  <img src="icons/icon-512.png" alt="" class="entrada-ico">
+  <div class="kick">Estudo do casal</div>
+  <h1>Fruto do espírito</h1>
+  <div class="entrada-nomes">Kaique<span>&amp;</span>Débora</div>
+  <button class="entrada-bt" id="bt-entrar">Entrar no estudo</button>
+</div>
 <div class="aviso-voltar" id="aviso-voltar" role="status"></div>
 <div class="quem" id="modal-zerar" hidden>
   <div class="quem-box mz">
@@ -288,6 +305,7 @@ const firebaseConfig = {
 };
 const SALA = 'casal';                       // pasta no banco onde ficam as respostas
 const TITULO = 'Fruto do espírito - K. D.';
+const VERSAO_APP = 9;               /* aparece no rodapé da tela inicial */
 const NOMES = {ele:'Kaique', ela:'Débora'};
 const ART   = {ele:'do', ela:'da'};         // "resposta do Kaique" / "da Débora"
 
@@ -772,6 +790,7 @@ function rHome(){
     ${pend.length?`<div class="grupo">Pendentes · ${pend.length}</div><div class="lista">${pend.map(([f,i])=>item(f,i)).join('')}</div>`:''}
     ${est.length?`<div class="grupo">Estudadas · ${est.length}</div><div class="lista">${est.map(([f,i])=>item(f,i)).join('')}</div>`:''}
     ${instalado()?'':'<a class="instalar-link" href="instalar.html">📲 Instalar no celular</a>'}
+    <p class="versao">versão ${VERSAO_APP}</p>
   </section>`;
 }
 
@@ -1029,11 +1048,16 @@ function armarVoltar(){
 let avisoTm;
 function avisar(msg){const t=$('#aviso-voltar'); t.textContent=msg; t.classList.add('on'); clearTimeout(avisoTm); avisoTm=setTimeout(()=>t.classList.remove('on'),2200);}
 addEventListener('popstate',()=>{
+  if(!$('#entrada').hidden && !$('#entrada').classList.contains('saindo')) return;
   if(!$('#modal-zerar').hidden) $('#modal-zerar').hidden=true;
   else if(!$('#quem').hidden && EU) $('#quem').hidden=true;
   else if(tela==='licao') irHome();
   else avisar('Você já está no início');
 });
+/* Tela de entrada: o toque em "Entrar" é o toque real que o Chrome exige
+   para o voltar não fechar o app */
+$('#bt-entrar').addEventListener('click',()=>{const e=$('#entrada'); e.classList.add('saindo'); setTimeout(()=>e.hidden=true,350);});
+
 /* os atalhos do menu da lição rolam a página sem criar histórico */
 document.addEventListener('click',e=>{const a=e.target.closest('#secs a[href^="#"]'); if(!a) return;
   e.preventDefault(); const alvo=document.querySelector(a.getAttribute('href')); if(alvo) alvo.scrollIntoView({behavior:'smooth'});});
