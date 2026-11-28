@@ -1014,19 +1014,25 @@ iniciarBanco();
    Mantém sempre uma "página extra" no histórico: o voltar cai nela
    e o app decide o que fazer, em vez de fechar.
    ===================================================================== */
-let guarda=false;
-function armarVoltar(){ if(!guarda){ try{history.pushState({fkd:1},'',location.href);guarda=true;}catch(e){} } }
-['pointerdown','touchstart','keydown','click'].forEach(ev=>addEventListener(ev,armarVoltar,{capture:true,passive:true}));
-armarVoltar();
+/* O Chrome do Android ignora passos de histórico criados sem um toque de verdade
+   (ele só conta o toque quando o dedo sai da tela: click, touchend, keydown).
+   Por isso, a cada toque real criamos UM passo extra (até 30). Cada "voltar"
+   gasta um passo e cai no popstate abaixo, e o app não fecha. */
+const MAX_PASSOS=30;
+const nivelVoltar=()=>(history.state&&history.state.fkd)||0;
+function armarVoltar(){
+  if(navigator.userActivation && !navigator.userActivation.isActive) return;   /* só com toque real */
+  if(nivelVoltar()>=MAX_PASSOS) return;
+  try{history.pushState({fkd:nivelVoltar()+1},'',location.href);}catch(e){}
+}
+['click','touchend','keydown'].forEach(ev=>addEventListener(ev,armarVoltar,{capture:true,passive:true}));
 let avisoTm;
 function avisar(msg){const t=$('#aviso-voltar'); t.textContent=msg; t.classList.add('on'); clearTimeout(avisoTm); avisoTm=setTimeout(()=>t.classList.remove('on'),2200);}
 addEventListener('popstate',()=>{
-  guarda=false;
   if(!$('#modal-zerar').hidden) $('#modal-zerar').hidden=true;
   else if(!$('#quem').hidden && EU) $('#quem').hidden=true;
   else if(tela==='licao') irHome();
   else avisar('Você já está no início');
-  armarVoltar();
 });
 /* os atalhos do menu da lição rolam a página sem criar histórico */
 document.addEventListener('click',e=>{const a=e.target.closest('#secs a[href^="#"]'); if(!a) return;
