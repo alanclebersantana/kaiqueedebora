@@ -147,6 +147,7 @@ textarea:focus,input[type=text]:focus{outline:2px solid var(--ct);border-color:v
 textarea[readonly],input[readonly]{background:rgba(246,242,234,.75);color:#4a463d}
 .resp-a{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .bt{border:none;border-radius:12px;padding:10px 16px;font:800 14px 'Nunito Sans';background:var(--c);color:#fff}
+.bt.sec2{background:rgba(255,255,255,.7);color:var(--c);border:1px solid var(--c)}
 .bt:disabled{opacity:.4;cursor:default}
 .lnk{border:none;background:none;color:var(--soft);font:700 13px 'Nunito Sans';text-decoration:underline}
 .outra-c{min-height:96px;display:flex;flex-direction:column;justify-content:center}
@@ -457,7 +458,7 @@ function outroDigitando(c){
 }
 
 /* =====================================================================
-   BÍBLIA — cada texto abre direto no jw.org (Tradução do Novo Mundo)
+   BÍBLIA — cada texto abre direto no jw.org (Tradução do Novo Mundo, edição de estudo)
    ===================================================================== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -482,7 +483,7 @@ function urlBiblia(ref){
   const nums=(p.vs.match(/\d+/g)||[]).map(Number);
   const cod=v=>String(p.n).padStart(2,'0')+String(p.cap).padStart(3,'0')+String(v).padStart(3,'0');
   const a=Math.min(...nums), b=Math.max(...nums);
-  return `https://www.jw.org/finder?srcid=jwlshare&wtlocale=T&prefer=lang&pub=nwt&bible=${cod(a)}${b>a?'-'+cod(b):''}`;
+  return `https://www.jw.org/finder?srcid=jwlshare&wtlocale=T&prefer=lang&pub=nwtsty&bible=${cod(a)}${b>a?'-'+cod(b):''}`;
 }
 const chip=r=>urlBiblia(r)?`<a class="ref" href="${urlBiblia(r)}" target="_blank" rel="noopener">${esc(r)}</a>`:'';
 function refsDigitadas(txt){return String(txt||'').split(/;|\n/).map(s=>s.trim()).filter(Boolean).map(chip).join('');}
@@ -700,6 +701,7 @@ function faltando(){
   CONVERSEM.forEach(c=>{if(!txt(b+'conversem/'+c.id)) f.push('Conversem: '+c.titulo.toLowerCase());});
   return f;
 }
+const editando={};   /* perguntas em que estou editando a resposta já mostrada */
 const TOTAL=()=>LICOES[atual]?LICOES[atual].perguntas.length*3+6:0;
 function comecada(id){const l=getP('licoes/'+id); return !!(l&&Object.keys(l).some(k=>k!=='concluida'));}
 
@@ -720,7 +722,7 @@ function arvoreHome(){
         <circle cx="${p[0]}" cy="${p[1]}" r="16" fill="transparent"/></g>`;}).join('')}
   </svg>`;
 }
-const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const instalado=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 function rHome(){
   const feitos=FRUTOS.filter(f=>concluida(f.id)).length;
   const item=(f,i)=>{const c=concluida(f.id), L=LICOES[f.id];
@@ -787,7 +789,7 @@ function rPerguntas(L){
       <div class="resp minha" data-quem="${EU}">
         <div class="resp-h"><span class="tag-quem">Você · ${N(EU)}</span><span class="st" id="st-${i}"></span></div>
         <textarea data-campo="p${i}/${EU}/texto" data-minha="${i}" placeholder="Escreva sua resposta…"></textarea>
-        <div class="resp-a"><button class="bt" data-pronto="${i}">Mostrar resposta</button><button class="lnk" data-editar="${i}" hidden>Editar minha resposta</button></div>
+        <div class="resp-a"><button class="bt" data-pronto="${i}">Mostrar resposta</button><button class="lnk" data-editar="${i}" hidden>Editar minha resposta</button><button class="bt sec2" data-reeditar="${i}" hidden>✏️ Editar</button><button class="bt" data-salvar="${i}" hidden>Salvar</button></div>
       </div>
       <div class="resp outra" data-quem="${o}">
         <div class="resp-h"><span class="tag-quem">${N(o)}</span></div>
@@ -859,11 +861,14 @@ function aplicar(){
   L.perguntas.forEach((q,i)=>{
     const me=getP(b+`p${i}/${EU}`)||{}, ot=getP(b+`p${i}/${o}`)||{}, ambos=!!(me.pronto&&ot.pronto);
     const ta=document.querySelector(`[data-minha="${i}"]`); if(!ta) return;
-    ta.readOnly=!!me.pronto;
+    if(!ambos) editando[i]=false;
+    ta.readOnly=!!me.pronto&&!editando[i];
     const bp=document.querySelector(`[data-pronto="${i}"]`);
     bp.hidden=!!me.pronto;
     document.querySelector(`[data-editar="${i}"]`).hidden=!(me.pronto&&!ot.pronto);
-    $('#st-'+i).textContent=ambos?'✓ Mostrada':me.pronto?`Aguardando ${N(o)}…`:'';
+    document.querySelector(`[data-reeditar="${i}"]`).hidden=!(ambos&&!editando[i]);
+    document.querySelector(`[data-salvar="${i}"]`).hidden=!(ambos&&editando[i]);
+    $('#st-'+i).textContent=ambos?(editando[i]?'Editando…':'✓ Mostrada'):me.pronto?`Aguardando ${N(o)}…`:'';
     let h;
     if(ambos) h=`<div class="outra-txt">${esc(ot.texto)}</div><div class="voz">🗣️ Você lê esta resposta em voz alta</div>`;
     else if(ot.pronto) h=`<p class="st-o ok">✓ ${N(o)} terminou. A resposta aparece quando você mostrar a sua.</p>`;
@@ -921,7 +926,7 @@ function observar(){
    EVENTOS
    ===================================================================== */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-home],[data-abrir],[data-eu],[data-trocar-eu],[data-pronto],[data-editar],[data-terminar]');
+  const t=e.target.closest('[data-home],[data-abrir],[data-eu],[data-trocar-eu],[data-pronto],[data-editar],[data-reeditar],[data-salvar],[data-terminar]');
   if(!t) return;
   if(t.hasAttribute('data-home')) return irHome();
   if(t.dataset.abrir){ if(!EU){$('#quem').hidden=false; return;} return abrirLicao(t.dataset.abrir); }
@@ -932,6 +937,11 @@ document.addEventListener('click',e=>{
     if(!ta.value.trim()) return; clearTimeout(timers[b+`p${i}/${EU}/texto`]);
     gravar(b+`p${i}/${EU}/texto`,ta.value); gravar(b+`p${i}/${EU}/pronto`,true); return;}
   if(t.dataset.editar!==undefined){gravar(b+`p${t.dataset.editar}/${EU}/pronto`,false); document.querySelector(`[data-minha="${t.dataset.editar}"]`).focus(); return;}
+  if(t.dataset.reeditar!==undefined){const i=t.dataset.reeditar; editando[i]=true; aplicar();
+    const ta=document.querySelector(`[data-minha="${i}"]`); ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); return;}
+  if(t.dataset.salvar!==undefined){const i=t.dataset.salvar, ta=document.querySelector(`[data-minha="${i}"]`);
+    if(!ta.value.trim()) return; clearTimeout(timers[b+`p${i}/${EU}/texto`]); editando[i]=false; ta.blur();
+    gravar(b+`p${i}/${EU}/texto`,ta.value); return;}
   if(t.hasAttribute('data-terminar')){if(faltando().length) return; gravar(b+'concluida',{em:Date.now(),por:EU}); return;}
 });
 document.addEventListener('input',e=>{
